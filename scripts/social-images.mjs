@@ -1,5 +1,5 @@
 import { mkdirSync, readFileSync } from 'node:fs'
-import { cards } from '../content/cards.mjs'
+import { cards, moduleCard } from '../content/cards.mjs'
 
 // Render the share images offline. Only the resulting JPEGs are needed by Next.
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
@@ -43,13 +43,15 @@ const previews = {
   openhealth: screen('kalender', 800, 0, 0, 800 / 1440),
   rundgang: screen('planung', 672, 410, 76, 672 / 580),
   funktionen: screen('praxisuebersicht', 888, 244, 235, 888 / 1122),
+  module: screen('marktplatz', 840, 0, 0, 840 / 1360),
   fachrichtungen: screen('module', 816, 244, 92, 816 / 1126),
   vergleich: screen('kontingent-liste', 840, 0, 0, 840 / 1360),
+  'wechsel-und-betrieb': screen('wartung', 840, 0, 0, 840 / 1360),
   entwickler: modulePreview,
   roadmap: trail,
   projekt: '',
-  impressum: '',
   umfrage: '',
+  impressum: '',
   datenschutz: '',
 }
 
@@ -62,12 +64,12 @@ function template(key, [first, second = '']) {
       mask-image:linear-gradient(transparent, #0009 27%, black 57%) }
     .openhealth .art, .funktionen .art { width:1300px; top:82px }
     .projekt .art, .datenschutz .art { width:1392px; top:166px; mask-image:linear-gradient(transparent,black 38%) }
-    .roadmap .art, .impressum .art { width:1260px; top:0; mask-image:linear-gradient(#0002,black 60%) }
+    .roadmap .art, .impressum .art, .detail .art { width:1260px; top:0; mask-image:linear-gradient(#0002,black 60%) }
     .brand { display:flex; align-items:center; justify-content:center; gap:15px;
       padding-top:51px; font-size:43px; font-weight:740; letter-spacing:-.06em }
     h1 { font-size:76px; line-height:1.04; letter-spacing:-.055em; font-weight:740; margin:30px auto 0 }
     .openhealth h1 { font-size:72px }
-    .impressum h1, .datenschutz h1 { font-size:96px; margin-top:60px }
+    .impressum h1, .datenschutz h1, .detail h1 { font-size:96px; margin-top:60px }
     .projekt h1, .roadmap h1 { font-size:83px; margin-top:39px }
     strong { display:block; font-weight:inherit; color:#205ee5 }
     .frame { position:absolute; left:50%; top:350px; transform:translateX(-50%);
@@ -87,17 +89,19 @@ function template(key, [first, second = '']) {
   <body class="${key}">
     <img class="art" src="${key === 'projekt' || key === 'datenschutz' ? lake : hills}">
     <div class="brand"><img width="58" height="58" src="${logo}">OpenHealth</div>
-    <h1>${first}<strong>${second}</strong></h1>
-    ${previews[key]}
+    <h1>${first.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}<strong>${second}</strong></h1>
+    ${previews[key] ?? ''}
   </body></html>`
 }
 
-mkdirSync('public/og', { recursive: true })
+mkdirSync('public/og/module', { recursive: true })
+const modules = JSON.parse(readFileSync('content/modules.json', 'utf8'))
+const moduleCards = Object.fromEntries(Object.values(modules).map(({ slug, name }) => ['module/' + slug, moduleCard(name)]))
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL })
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } })
-  for (const [key, { headline }] of Object.entries(cards)) {
-    await page.setContent(template(key, headline))
+  for (const [key, { headline }] of Object.entries({ ...cards, ...moduleCards })) {
+    await page.setContent(template(key.startsWith('module/') ? 'detail' : key, headline))
     await page.evaluate(async () => {
       await document.fonts.ready
       await Promise.all([...document.images].map(image => image.decode()))

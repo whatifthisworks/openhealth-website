@@ -37,7 +37,7 @@ export default function Home() {
         <div>
           <Puzzle />
           <h3>Fachlich erweitern</h3>
-          <p>Ein gemeinsamer Kalender, unterschiedliche Formulare. Jede Praxis wählt die Module aus, die sie erproben möchte.</p>
+          <p>Ein gemeinsamer Kalender, unterschiedliche Formulare. Wähle die <Link href="/module/" className="text-link">Module</Link> aus, die du mit deinem Team erproben möchtest.</p>
         </div>
         <div>
           <GitPullRequest />
@@ -53,14 +53,17 @@ export default function Home() {
             <article>
               <Monitor className="mb-6" />
               <h3>Für Praxisteams</h3>
-              <p>Sechs Termine sind geplant, einer fällt aus. Wie behält der Empfang die Serie im Blick? Begleite einen erfundenen Fall durch die Physiotherapie.</p>
-              <Link href="/rundgang/" className="text-link">Beispielfall ansehen <ArrowRight /></Link>
+              <p>Wie geht die Physiotherapie nach einer Absage weiter? Was sieht die Abrechnung von einer vertraulichen Sitzung? Spiele beide Fälle mit Testdaten durch.</p>
+              <div className="flex flex-wrap gap-x-5 gap-y-2">
+              <Link href="/rundgang/" className="text-link">Physiotherapie <ArrowRight /></Link>
+              <Link href="/rundgang/#psychotherapie" className="text-link">Psychotherapie <ArrowRight /></Link>
+              </div>
             </article>
             <article>
               <CodeXml className="mb-6" />
               <h3>Für Entwickler</h3>
-              <p>Welche Felder braucht ein Übungsplan? Entdecke die Architektur und probiere am Beispiel der Logopädie aus, wie sich Formulare verknüpfen lassen.</p>
-              <Link href="/entwickler/#module" className="text-link">Modulbeispiel öffnen <ArrowRight /></Link>
+              <p>Erkunde die Praxis-API, teste sieben Schnittstellenpakete oder binde ein lokales Bildarchiv an. Für die ersten Beispiele reicht Node.js.</p>
+              <Link href="/entwickler/#schnittstellen" className="text-link">Schnittstellen erkunden <ArrowRight /></Link>
             </article>
           </div>
           <div className="paths-roadmap">

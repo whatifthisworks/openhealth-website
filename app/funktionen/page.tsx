@@ -4,6 +4,8 @@ import { ArrowRight } from 'lucide-react'
 import Screen from '@/components/screen'
 import { Intro, TourLink } from '@/components/shared'
 import { groups } from '@/content/features'
+import { catalog, examples } from '@/content/catalog'
+import Catalog from './catalog'
 import { edition } from '@/content/release'
 import { pageMetadata } from '@/content/social'
 import FeatureNav, { FeatureSummary } from './navigation'
@@ -11,15 +13,28 @@ import './features.css'
 
 export const metadata = pageMetadata('funktionen', {
   title: 'Funktionen',
-  description: `Erkunde OpenHealth ${edition} mit Testdaten. Vergleiche zwei Landesmodule am selben Physiotherapiefall, begleite eine Entlassung aus der Klinik und entdecke die Funktionen für das Praxisteam.`,
+  description: `Durchsuche die Funktionen von OpenHealth ${edition} vom ersten Termin bis zur Abrechnung. Was zeigt die Demo, was läuft im Labor und was ist geplant?`,
 })
 
 export default function Funktionen() {
   return (
     <>
-      <Intro kicker={`Funktionen · ${edition}`} title="OpenHealth im Praxisalltag">
-        Vergleiche <Link href="#landesmodule" className="font-semibold underline underline-offset-4">Noras Physiotherapie in zwei Landesprofilen</Link>. Bei <Link href="#entlassung" className="font-semibold underline underline-offset-4">Leas Entlassung</Link> siehst du, wie Klinik, Praxis und Pflegedienst offene Fragen klären.
-      </Intro>
+      <div className="feature-intro">
+        <Intro kicker={`Funktionen · ${edition}`} title="OpenHealth im Praxisalltag" actions={
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a className="btn btn-blue" href="#beispiele">Beispiele mit Bildern</a>
+            <Link className="text-link mb-auto" href="/rundgang/#psychotherapie">Privatpraxis im Rundgang <ArrowRight aria-hidden /></Link>
+            <Link className="text-link mb-auto" href="/wechsel-und-betrieb/">Wechsel und Betrieb <ArrowRight aria-hidden /></Link>
+          </div>
+        }>
+          Vom ersten Termin bis zur Rechnung. Entdecke die Lesedemo, probiere Abläufe im lokalen Labor mit erfundenen Daten aus oder sieh dir die nächsten Entwicklungsziele an.
+        </Intro>
+      </div>
+      <Catalog sections={catalog} examples={examples} />
+      <div className="wrap" id="beispiele">
+        <div className="eyebrow">Im Labor · Nur mit Testdaten</div>
+        <h2>Einblicke in die Testpraxis</h2>
+      </div>
       <FeatureNav>
         {groups.map(({ id, label, icon: Icon }) => (
           <a key={id} href={'#' + id}><Icon size={18} aria-hidden />{label}</a>
@@ -31,7 +46,7 @@ export default function Funktionen() {
             <h2 id={id + '-title'}>{heading}</h2>
             {items.map(({ title, text, screen, companion, steps, more, example }, index) => (
               <div className="feature-item" key={screen.name}>
-                <details name={id} open={index === 0}>
+                <details id={'bild-' + screen.name} name={id} open={index === 0}>
                   <FeatureSummary title={title} />
                   <p>{text}</p>
                   {(steps || more) && <div className="feature-links">
@@ -59,7 +74,7 @@ export default function Funktionen() {
       </div>
       <section className="strip">
         <div className="wrap flex flex-wrap items-center justify-between gap-6">
-          <div><h2>Wie greift das ineinander?</h2><p>Ein Beispiel aus der Physiotherapie in sechs Schritten.</p></div>
+          <div><h2>Wie greift das ineinander?</h2><p>Physiotherapie und Psychotherapie in jeweils sechs Schritten.</p></div>
           <TourLink />
         </div>
       </section>

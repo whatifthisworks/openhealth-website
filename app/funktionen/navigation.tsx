@@ -24,6 +24,13 @@ export default function FeatureNav({ children }: { children: React.ReactNode }) 
     const navigation = nav.current!
     const links = Array.from(navigation.querySelectorAll('a'))
     const sections = links.map(link => document.getElementById(link.hash.slice(1))!)
+    function revealExample() {
+      if (!location.hash.startsWith('#bild-')) return
+      const example = document.getElementById(location.hash.slice(1))
+      if (!(example instanceof HTMLDetailsElement)) return
+      example.open = true
+      example.scrollIntoView({ block: 'center' })
+    }
     let current: HTMLAnchorElement | undefined
     function update() {
       const threshold = navigation.offsetHeight + 20
@@ -33,10 +40,13 @@ export default function FeatureNav({ children }: { children: React.ReactNode }) 
       next.setAttribute('aria-current', 'location')
       current = next
     }
+    revealExample()
     update()
+    window.addEventListener('hashchange', revealExample)
     window.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
     return () => {
+      window.removeEventListener('hashchange', revealExample)
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }

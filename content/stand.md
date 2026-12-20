@@ -1,5 +1,9 @@
 ### Was sich heute testen lässt
 
+Der [Rundgang durch die Privatpraxis](/rundgang/#psychotherapie) führt vom frei gewordenen Termin zur Teilzahlung. Bei der [lokalen Betriebsprobe](/wechsel-und-betrieb/#sicherheit) blieben nach dem Wiederanlauf neun Sitzungen und drei Rechnungen erhalten. Die Quartalsprüfung verwendet ein internes Testformat. Der Entwicklungszweig mit Schema 25 ist ausschließlich für erfundene Fälle gedacht.
+
+Wie kontrolliert das Team einen [lokalen KI-Entwurf](/funktionen/#bild-schreibassistenz)? Wie lässt sich eine [MRT-Testserie](/funktionen/#bild-module/radiology/3) mit dem Auftrag abgleichen? Die [Schnittstellen](/entwickler/#schnittstellen) zeigen den Einstieg für Entwickler.
+
 Nora Testfall Ufer hat sechs Termine in der Physiotherapie. Einer fällt aus und wird ersetzt. Zwei Teams spielen den Fall in der [Offline-Übung zu den Landesmodulen (EN)](https://docs.openhealth.whatifthis.works/start/offline/#country-profiles) durch. Beide zählen sechs Sitzungen. Vergleiche die [regionalen Kennungen](/funktionen/#landesmodule) und prüfe, wie sich die Regel zum 15. Januar 2027 ändert. Im [Labor für 10.0](/roadmap/#v10-0) ist die Insel Auen erfunden. Eine unabhängige Prüfung und die Betreuung durch ein zweites Fachteam stehen aus.
 
 Lea Testfall Hafen kommt aus der Klinik nach Hause. Wer übernimmt den ersten Pflegebesuch? Welcher Plan gilt? Wer ruft wegen des Laborbefunds an? Spiele in der [Offline-Übung (EN)](https://docs.openhealth.whatifthis.works/start/offline/#hospital-discharge) alle drei Fragen mit getrennten Testbeständen durch. Nach einer Berichtigung öffnet sich nur der Laborvorgang erneut. In [Leas Übersicht](/funktionen/#entlassung) kannst du die Sprache wechseln und die Angaben für eine Notfallübersicht einzeln auswählen. Die fachliche Prüfung der [Übung für 9.0](/roadmap/#v9-0) und die Erprobung mit Partnern und Testpersonen stehen aus.

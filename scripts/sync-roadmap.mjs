@@ -31,7 +31,7 @@ const benefits = {
   '9.0': 'Die Patientin weiß, wer den ersten Pflegebesuch, eine Rückfrage zum Plan und den ausstehenden Befund klärt.',
   '10.0': 'Zwei Testpraxen vergleichen Noras Belege für Deutschland und die erfundene Insel Auen. Beide zählen sechs Sitzungen. Die Prüfung durch unabhängige Teams steht aus.',
   '11.0': 'Das Team übernimmt Sitzungsdaten aus dem Kalender in Anträge, Vorlagen und Privatrechnungen. Bei Teilzahlung bleibt nur der Restbetrag zur Mahnung offen.',
-  '12.0': 'Aus dem simulierten Quartal soll eine KVDT-Testdatei werden. Eine unabhängige Stelle prüft zehn Fälle und den Korrekturlauf.',
+  '12.0': 'Zehn Testfälle, zwei Korrekturen und eine simulierte Quittung. Das interne Format ist nicht zur KV-Einreichung bestimmt. Die unabhängige Prüfung steht aus.',
   '13.0': 'Im KIM-Postfach lassen sich Testbriefe freigeben, zustellen und beantworten. Der TI-Anschluss steht aus.',
   '14.0': 'Im Kalender öffnet die Praxis den lokalen Videotest. Nach einem Abbruch kann sie die Sitzung fortsetzen und einmal dokumentieren.',
   '15.0': 'Im Akteneditor prüft die Fachkraft jede vorgeschlagene Passage am Original. Wie viel Zeit das spart, sollen zwanzig Fallpaare zeigen.',
@@ -113,6 +113,15 @@ function generate() {
   const date = roadmap.match(/^\*\*Planungsstand (.+?)\*\*/m)?.[1]
   check(date, 'Planungsstand fehlt.')
   const main = sections(roadmap)
+  const dentalRows = main.find(s => s.title === 'Zahnarztpraxis')?.body.split('\n').filter(line => line.startsWith('| ')) ?? []
+  check(dentalRows.length === 9, 'Sieben Arbeitsschritte für die Zahnarztpraxis erwartet.')
+  const dentistry = dentalRows.slice(2).map((row, i) => {
+    const [, step, status, test, end] = row.split('|')
+    const [id, title] = plain(step).split(' · ')
+    check(id === 'Z' + (i + 1) && title && !end && ['Im Labor', 'Geplant'].includes(status.trim()),
+      'Arbeitsschritt für die Zahnarztpraxis prüfen.')
+    return { id, title, status: plain(status), test: plain(test) }
+  })
   const history = main.find(s => s.title.startsWith('01 '))?.body.split('\n')
     .filter(line => /^\| \d+\./.test(line))
     .map(line => {
@@ -127,6 +136,9 @@ function generate() {
   check(schema === 17 && report.includes('OpenHealth ' + version + ' · Schema ' + schema + ' ·') &&
     release?.includes(version) && Number(release.match(/Schema (\d+)/)?.[1]) === schema,
     'Projektversion und Datenbankschema in Roadmap und Laborstand abgleichen.')
+  const developmentSchema = Number(release?.match(/Entwicklungszweig verwendet Schema (\d+)/)?.[1])
+  check(developmentSchema > schema && report.includes('im Entwicklungszweig mit Schema ' + developmentSchema),
+    'Schema des Entwicklungszweigs in Roadmap und Laborstand abgleichen.')
   const status = sections(report)
   const lab = new Map([
     ...labSteps(status, '1.6 Alpha', 1, 6, 12),
@@ -187,7 +199,7 @@ function generate() {
   const allRows = [...(roadmap + '\n' + longTerm).matchAll(/^\| \*\*(\d+\.\d+) · /gm)]
   check(allRows.length === stages.length && allRows.every((row, i) => row[1] === stages[i]),
     'Die Reihenfolge der veröffentlichten Stufen stimmt mit den Quelldateien nicht überein.')
-  return JSON.stringify({ date, version, schema, history, groups }, null, 2) + '\n'
+  return JSON.stringify({ date, version, schema, history, groups, dentistry, developmentSchema }, null, 2) + '\n'
 }
 
 try {

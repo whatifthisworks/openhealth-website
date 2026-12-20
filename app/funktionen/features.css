@@ -1,5 +1,6 @@
-.intro:has(+ .feature-nav) { padding-block: clamp(32px, 3.6vw, 56px); }
-.intro:has(+ .feature-nav) h1 { font-size: clamp(2rem, 4vw, 3.65rem); }
+.feature-intro .intro { padding-block: clamp(32px, 3.6vw, 56px); }
+.feature-intro h1 { font-size: clamp(2rem, 4vw, 3.65rem); }
+#beispiele { padding-top: 40px; border-top: 1px solid var(--rule); }
 
 .feature-nav {
   position: sticky;

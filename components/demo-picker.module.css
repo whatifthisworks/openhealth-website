@@ -43,6 +43,7 @@ body:has(.dialog[open]) { overflow: hidden; }
 .physiotherapie { color: #1658cf; background: #e7f0ff; }
 .psychotherapie { color: #7343ae; background: #f2ebff; }
 .hausarztpraxis { color: #087c67; background: #e0f6ee; }
+.zahnarztpraxis { color: #9b4c15; background: #fff0dd; }
 .options a > svg { margin-left: auto; }
 .options strong { font-size: 1.05rem; font-weight: 650; letter-spacing: -.025em; }
 .options small, .hint { display: block; font-size: .855rem; font-weight: 450; color: var(--body); line-height: 1.45; }

@@ -1,4 +1,4 @@
-import { walkthroughs } from './documentation'
+import { docs, walkthroughs } from './documentation'
 import { BookOpen, CalendarDays, Files, FolderLock, Globe2, Hospital, House, Layers3, Server, UsersRound, type LucideIcon } from 'lucide-react'
 
 type Shot = { name: string; alt: string }
@@ -62,15 +62,17 @@ export const groups: Group[] = [
     items: [
       {
         title: 'Patienten-App und Übungspläne',
-        text: 'Jede Testpraxis hat ihre eigene installierbare Web-App. Patienten können einen freigegebenen Übungsplan lesen und genau zu dieser Fassung nachfragen. Eine Bezugsperson kann vorübergehend eine einzelne Fassung sehen. Für den Abruf braucht die App eine Verbindung zur Praxis im Testnetz.',
+        text: 'Jede Testpraxis hat ihre eigene installierbare Web-App. Patienten können einen freigegebenen Übungsplan lesen und genau zu dieser Fassung nachfragen. Eine Bezugsperson kann vorübergehend eine einzelne Fassung sehen. Im persönlichen Zugang einer Privatserie kann die Testperson angebotene Ersatzzeiten wählen und einen Kalender mit Belegtzeiten abonnieren. Rechnungen und Fragebögen gibt die Praxis einzeln frei. Für den Abruf braucht die App eine Verbindung zur Praxis im Testnetz.',
         steps: ['3.5', '2.2'],
+        more: { href: docs + 'start/practice/#patient-app', label: 'Freigaben prüfen (EN)' },
         screen: { name: 'patienten-app', alt: 'Startansicht der Patienten-App mit Terminen, Übungsplan und Zugang für Bezugspersonen' },
         companion: { name: 'plan', alt: 'Freigegebener Übungsplan der Testpraxis Nord mit einer Frage zur ersten Fassung' },
       },
       {
         title: 'Terminportal und Telefon',
-        text: 'Online und am Telefon stehen dieselben Zeitfenster zur Auswahl. Der Empfang prüft die Anfrage, gleicht die Person mit der Akte ab und bestätigt den Termin oder schlägt eine Alternative vor. Erst die Bestätigung macht die Buchung verbindlich.',
+        text: 'Online und am Telefon stehen dieselben Zeitfenster zur Auswahl. Der Empfang prüft die Anfrage, gleicht die Person mit der Akte ab und bestätigt den Termin oder schlägt eine Alternative vor. Die Praxis kann eigene Fragen für den vertraulichen Aufnahmebogen zusammenstellen. Vor der Übernahme in die Akte prüft das Team Identität und Antworten. Wird ein Platz frei, prüft sie Interesse und Versandfreigabe. Die erste passende Person muss das Angebot annehmen. Erst dann ist der Termin gebucht.',
         steps: ['2.1'],
+        more: { href: docs + 'start/practice/#intake', label: 'Vom Erstkontakt zur Sitzung (EN)' },
         screen: { name: 'portal-abgleich', alt: 'Prüfung einer Terminanfrage mit Auswahl von Akte und Behandlungsserie' },
       },
       {
@@ -307,8 +309,9 @@ export const groups: Group[] = [
       },
       {
         title: 'Lokale KI-Schreibassistenz',
-        text: 'Aus ausgewählten Befunden und einer eigenen Notiz entstehen Vorschläge für den Bericht. Die Fachkraft prüft jede Passage an der Quelle und übernimmt sie einzeln. Fehlende Belege bleiben als Lücke sichtbar. Der gezeigte Test nutzt ein simuliertes Modell.',
-        steps: ['1.10'],
+        text: 'Aus ausgewählten Befunden und einer eigenen Notiz entstehen Vorschläge für den Bericht. Die Fachkraft prüft jede Passage an der Quelle und übernimmt sie einzeln. Fehlende Belege bleiben als Lücke sichtbar. Das Bild zeigt eine Simulation. Für Gutachterentwürfe wurde zusätzlich mit lokalen Modellen getestet. Bei zwölf bekannten Testfällen lag der Median der Wartezeit mit Qwen 3 4B bei 13,0 und mit Qwen 3.5 9B bei 14,6 Sekunden. Die Messung sagt nichts über die fachliche Richtigkeit aus.',
+        steps: ['1.10', '14.1'],
+        more: { href: docs + 'start/local-ai/', label: 'Ollama einrichten und Modelle vergleichen (EN)' },
         screen: { name: 'schreibassistenz', alt: 'Berichtshilfe mit markierter Originalstelle und einer Passage ohne gültigen Beleg' },
       },
       {
@@ -357,6 +360,7 @@ export const groups: Group[] = [
         title: 'Marktplatz und Community-Module',
         text: 'Im lokalen Marktplatz vergleicht die Praxis signierte Verzeichnisse. Herkunft, Rechte, Versionskonflikte und Rückrufe sind vor der Installation sichtbar. Eigene Module aus der Offline-Werkstatt lassen sich in der Vorschau prüfen und getrennt aktivieren.',
         steps: ['3.3', '1.11'],
+        more: { href: '/module/', label: 'Module entdecken' },
         screen: { name: 'marktplatz', alt: 'Lokales Modulverzeichnis mit dem Logopädie-Beispiel Sprachwerkstatt und seinen Rechten' },
       },
       {
@@ -374,6 +378,18 @@ export const groups: Group[] = [
         screen: { name: 'logopaedie', alt: 'Logopädie mit zwei Fassungen eines Übungsplans und den jeweiligen Rückmeldungen' },
       },
       {
+        title: 'Testdiagnostik im Verlauf',
+        text: 'Das Bild zeigt einen WHO-5-Verlauf. Für GAD-7 und SNAP-IV übernimmt die Praxis Werte vom externen Bogen. Sie prüft Fassung, Nutzungsnachweis und Referenzgruppe. Die Einschätzungen der Eltern und Lehrkräfte bleiben getrennt. Nur einzeln freigegebene Ergebnisse gelangen in den Zwischenbericht.',
+        more: { href: docs + 'start/practice/#assessment', label: 'Testfall prüfen (EN)' },
+        screen: { name: 'module/psychometry/1', alt: 'Beispiel für einen Verlauf mit WHO-5-Werten' },
+      },
+      {
+        title: 'MRT-Auftrag und Befund',
+        text: 'Die Radiologie ordnet die Untersuchung auf der Arbeitsliste einem Termin zu. Stimmen Auftrag und synthetische Studie überein, zeigt OHIF die Bildserie aus dem optionalen Orthanc-Archiv. Eine Korrektur erhält eine eigene Fassung. Der letzte freigegebene Befund bleibt bis zur erneuten Freigabe sichtbar. Die Übung endet vor dem Versand.',
+        more: { href: docs + 'start/imaging/', label: 'DICOM-Testserie einrichten (EN)' },
+        screen: { name: 'module/radiology/3', alt: 'Interne Freigabe eines MRT-Testbefunds' },
+      },
+      {
         title: 'Psychotherapie und Kontingente',
         text: 'Die Arbeitsliste zeigt, welche Anträge offen sind, wann eine Wiedervorlage ansteht und wie viele Einheiten verbleiben. Das Team erfasst Bewilligungen selbst. Für Sitzungen und Berichte stehen persönliche Entwürfe zur Verfügung.',
         more: { href: '/fachrichtungen/', label: 'Zu den Fachmodulen' },
@@ -382,6 +398,7 @@ export const groups: Group[] = [
       {
         title: 'Privatabrechnung',
         text: 'Aus dokumentierten Leistungen entsteht ein Rechnungsentwurf. Die Praxisleitung gleicht Preise ab und verfolgt offene Posten, Teilzahlungen, Stornos und Erstattungen. Die fachliche und steuerliche Prüfung steht aus.',
+        more: { href: '/rundgang/#restbetrag', label: 'Eine Teilzahlung prüfen' },
         screen: { name: 'rechnungen', alt: 'Entwurf einer Privatrechnung mit Leistungspositionen aus einem Testfall' },
       },
     ],

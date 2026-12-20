@@ -1,13 +1,14 @@
 'use client'
 
 import { useId, useRef } from 'react'
-import { ArrowRight, CirclePlay, Dumbbell, MessagesSquare, Stethoscope, X } from 'lucide-react'
+import { ArrowRight, CirclePlay, Dumbbell, MessagesSquare, Smile, Stethoscope, X } from 'lucide-react'
 import styles from './demo-picker.module.css'
 
 const practices = [
   { id: 'physiotherapie', name: 'Physiotherapie', icon: Dumbbell, example: 'Heilmittelverordnung und Übungsplan' },
   { id: 'psychotherapie', name: 'Psychotherapie', icon: MessagesSquare, example: 'Sitzungsprotokoll und Schlaftagebuch' },
   { id: 'hausarztpraxis', name: 'Hausarztpraxis', icon: Stethoscope, example: 'Laborbefund und Blutdruckprotokoll' },
+  { id: 'zahnarztpraxis', name: 'Zahnarztpraxis', icon: Smile, example: 'Zahnbefund, Behandlungsplan und Laborauftrag' },
 ]
 
 export default function DemoPicker({ url, primary }: { url: string, primary?: boolean }) {

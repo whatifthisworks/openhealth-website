@@ -3,6 +3,7 @@ export const docs = configuredDocs?.startsWith('https://')
   ? configuredDocs.replace(/\/+$/, '') + '/'
   : 'https://docs.openhealth.whatifthis.works/'
 
+export const designSystem = 'https://designsystem.openhealth.whatifthis.works/'
 export const offlineGuide = docs + 'start/offline/'
 
 // Keep links to the former developer-page sections usable after the move.

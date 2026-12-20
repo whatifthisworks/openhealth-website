@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { TriangleAlert } from 'lucide-react'
+import { ArrowUpRight, TriangleAlert } from 'lucide-react'
 import Header, { Brand } from '@/components/header'
 import DemoPicker from '@/components/demo-picker'
 import { demoUrl } from '@/content/demo'
+import { designSystem, docs } from '@/content/documentation'
 import { pages } from '@/content/navigation'
 import './globals.css'
 
@@ -39,7 +40,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <nav className="flex flex-wrap gap-x-6 gap-y-3" aria-label="Fußnavigation">
                 {pages.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
                 <Link href="/umfrage/">Umfrage</Link>
-                <DemoPicker url={demoUrl} />
+                <div className="flex flex-wrap gap-x-6 gap-y-3">
+                  <a className="inline-flex items-center gap-1" href={docs} hrefLang="en">
+                    Dokumentation <ArrowUpRight size={15} aria-hidden />
+                  </a>
+                  <a className="inline-flex items-center gap-1" href={designSystem} hrefLang="en">
+                    Designsystem <ArrowUpRight size={15} aria-hidden />
+                  </a>
+                  <DemoPicker url={demoUrl} />
+                </div>
               </nav>
             </div>
             <div className="foot-note flex flex-wrap justify-between gap-4">

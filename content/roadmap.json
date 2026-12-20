@@ -1,5 +1,5 @@
 {
-  "date": "16. Dezember 2026",
+  "date": "20. Dezember 2026",
   "version": "10.0.0-alpha.1",
   "schema": 17,
   "history": [
@@ -677,7 +677,7 @@
         }
       ],
       "goal": [
-        "In der Psychotherapie erfasst das Team Bewilligungen von Hand. Die Privatabrechnung kennt Zahlungen und Stornos. Als Nächstes sollen Empfang, Behandlung und Abrechnung ohne erneute Eingabe zusammenarbeiten. Die Testpraxis begleitet zwei getrennte Fälle. Sam braucht einen Therapieantrag, Kim eine Privatrechnung.",
+        "In der Psychotherapie erfasst das Team Bewilligungen von Hand. Der Kalenderfall 10.1 verbindet Kims Termin mit der Leistungsvormerkung. Der Labortest 10.2 vergleicht Sams PTV-2-Entwurf mit der internen Testvorlage. Die Proben 10.3 bis 10.6 prüfen das Restkontingent, getrennte Texte für Behandlung und Brief sowie die Privatabrechnung bis zur letzten Zahlung. Die fachliche Freigabe steht aus.",
         "Das Team bearbeitet beide Fälle in getrennten Rollen. Sams Antrag und Restkontingent stimmen mit der Kontrollliste überein. Kims Rechnung enthält genau eine Leistung, nach der letzten Zahlung ist der Saldo null. Weder der Empfang noch die Rechnung zeigen den vertraulichen Verlauf.",
         "Das Fachteam prüft Formularfassungen und Rollen. Abrechnungsfachkraft und steuerliche Beratung prüfen Gebühren, Belege und Mahnablauf. Die Testausgaben bleiben ohne Versand und ohne echte Forderung."
       ]
@@ -685,7 +685,7 @@
     {
       "id": "12.0",
       "title": "KV-Abrechnung für Psychotherapie",
-      "summary": "Aus dem simulierten Quartal soll eine KVDT-Testdatei werden. Eine unabhängige Stelle prüft zehn Fälle und den Korrekturlauf.",
+      "summary": "Zehn Testfälle, zwei Korrekturen und eine simulierte Quittung. Das interne Format ist nicht zur KV-Einreichung bestimmt. Die unabhängige Prüfung steht aus.",
       "steps": [
         {
           "version": "11.1",
@@ -731,7 +731,7 @@
         }
       ],
       "goal": [
-        "Das Quartalslabor arbeitet mit erfundenen Gebührenpositionen. Für die Abrechnung mit der Kassenärztlichen Vereinigung (KV) soll die Praxis einen vollständigen Testfall mit einer unabhängigen Prüfstelle abgleichen. Bereits ab 10.1 klärt das Abrechnungsteam die benötigten Vorgaben, Prüfmodule und Zugänge für ein konkretes Quartal.",
+        "Das Partnerlabor arbeitet mit erfundenen Gebührenpositionen. Die Quartalsprobe in der App verwendet bestätigte Testsitzungen, lokale Prüfregeln und ein KVDT-Teilprofil. Im ersten Durchlauf bestehen acht von zehn Fällen. Nach zwei Feldkorrekturen bestätigt ein separates Leseskript alle zehn Fälle und Leistungen. Der Abgleich mit einer unabhängigen Prüfstelle der Kassenärztlichen Vereinigung (KV) steht aus.",
         "Von zehn synthetischen Fällen gehen acht ohne Befund durch. Das Team korrigiert zwei gezielt eingebaute Fehler. Die unabhängige Gegenprüfung bestätigt alle zehn Fälle, dieselben Leistungssummen und keine offenen Sperren. Ein erneuter Lauf mit demselben Bestand ergibt dieselben fachlichen Werte.",
         "Ohne passende Prüfstelle bleibt der externe Nachweis offen. Die für den Einsatz nötigen KBV-Verfahren, Konformitätsbewertungen, die Pflege der Quartalsstände und die Betriebsfreigabe sind gesondert nachzuweisen. Es erfolgt keine echte Einreichung."
       ]
@@ -785,7 +785,7 @@
         }
       ],
       "goal": [
-        "Im KIM-Labor prüfen zwei Testsysteme verschlüsselte Briefdateien, Quittungen und Antworten. Der Aktenverlauf verweist auf die zugeordnete Nachricht im geschützten Postfach. Der nächste Nachweis ist der Austausch mit einer unabhängigen Gegenstelle über Kommunikation im Medizinwesen (KIM) in der Testumgebung der Telematikinfrastruktur (TI).",
+        "Im KIM-Labor tauschen zwei getrennte OpenHealth-Prozesse verschlüsselte Testdateien aus. Die Probe prüft doppelte Eingänge, gleichnamige Akten und eine verspätete Quittung. Nach dem Neustart stimmen beide Antworten mit dem Ausgang und der jeweiligen Akte überein. Der Austausch mit einer unabhängigen Gegenstelle über Kommunikation im Medizinwesen (KIM) in der Testumgebung der Telematikinfrastruktur (TI) steht aus.",
         "Eine unabhängige Gegenstelle öffnet den synthetischen Brief, bestätigt die vereinbarten Inhalte und antwortet. Nach einem Verbindungsabbruch gleichen beide Seiten Eingänge und Ausgänge ab. Es gibt keine doppelte Zustellung, keine falsche Ablage und keine vertrauliche Zusatzanlage.",
         "Der Austausch mit der Gegenstelle, das jeweilige Bestätigungs- und Prüfverfahren sowie der Betrieb müssen belegt sein. ePA und E-Rezept brauchen eigene Prüfungen. Die Testpostfächer bleiben vom Versorgungsnetz getrennt."
       ]
@@ -839,7 +839,7 @@
         }
       ],
       "goal": [
-        "Die lokale Videosprechstunde verbindet zwei Browser per WebRTC. Der Kalender widerruft veraltete Einladungen. Die Fachkraft prüft den Zutritt und bestätigt nach dem Gespräch die Dauer und den Akteneintrag. Die Probe bucht keine Leistung. Die Anbindung eines zertifizierten Anbieters bleibt offen.",
+        "Die Videosprechstunde verbindet zwei Browser lokal per WebRTC. Für den optionalen MeetOne-Testzugang ist die Schnittstelle mit einer simulierten Gegenstelle erprobt. Nach einer Umbuchung sperrt der Kalender den alten Link. Offene Raumsperren bleiben als Aufgabe sichtbar. Die Praxis prüft Gesprächsform, Dauer und Abrechnungsweg getrennt von der Dokumentation. Der unabhängige Anbietertest bleibt offen.",
         "Eine Testperson öffnet die Einladung am Smartphone. Nach einer Umbuchung ist der alte Zugang gesperrt. Die Fachkraft setzt die unterbrochene Sitzung fort und bestätigt sie einmal. Der Abgleich ergibt einen Termin, ein Protokoll und höchstens eine freigegebene Leistung.",
         "Vor einem Einsatz sind Anbieterstatus, Schnittstelle, Datenschutz, fachlicher Umfang und Abrechnungsregeln zu prüfen. Die Videofunktion zeichnet keine Gespräche auf. Die optionale KI-Probe arbeitet getrennt."
       ]
@@ -1168,5 +1168,50 @@
         "Die Zahlen gehören zum Testfall. Zuständigkeit, Befugnisse, Verwahrung, Aufbewahrung und Löschung müssen für den tatsächlichen Standort geklärt werden. Eine simulierte Alterung belegt keine jahrzehntelange Lesbarkeit."
       ]
     }
-  ]
+  ],
+  "dentistry": [
+    {
+      "id": "Z1",
+      "title": "Zahnstatus",
+      "status": "Im Labor",
+      "test": "Bei Kian die Befunde für Milchzahn 55 und bleibenden Zahn 16 trennen. Bei Svea beide Befunde mit Plan, Behandlung und Berichtigung am Original vergleichen."
+    },
+    {
+      "id": "Z2",
+      "title": "Behandlung und Recall",
+      "status": "Im Labor",
+      "test": "Rubens zurückgestellte Behandlung und den erfolglosen Kontaktversuch nachvollziehen. Nur die zugehörige Wiedervorlage nach einer Terminvereinbarung schließen. Teileinsicht am Empfang prüfen."
+    },
+    {
+      "id": "Z3",
+      "title": "Zahntechnik",
+      "status": "Im Labor",
+      "test": "Ennos zweite Lieferung nach Nacharbeit getrennt prüfen. Bei Nele bleibt die Nacharbeit wegen der abweichenden Farbe offen. Alle sechs Testakten nach einem Modulwechsel und einer Wiederherstellung mit dem Ausgangsstand vergleichen."
+    },
+    {
+      "id": "Z4",
+      "title": "Prophylaxe und Parodontologie",
+      "status": "Im Labor",
+      "test": "Bei Kian die Prophylaxe prüfen. Bei Svea die sechs Messstellen an Zahn 16 in Millimetern vergleichen. Oral distal bleibt die Differenz offen. Die Nachsorge mit dem Kalender abgleichen und eine Absage prüfen."
+    },
+    {
+      "id": "Z5",
+      "title": "Zahnersatz und Kostenplanung",
+      "status": "Im Labor",
+      "test": "Bei Ruben beide Fassungen des Heil- und Kostenplans mit Laboranteil und Eigenanteil nachrechnen. Die Entscheidung je Fassung prüfen. Einen Laborauftrag der zweiten Fassung zuordnen und eine doppelte Zuordnung ausschließen."
+    },
+    {
+      "id": "Z6",
+      "title": "Abrechnung und Anträge",
+      "status": "Im Labor",
+      "test": "Bei Svea die BEMA-Position und bei Kian die GOZ-Position mit getrennten Katalogständen nachrechnen. Mit der Teststelle für KZV und elektronisches Beantragungs- und Genehmigungsverfahren (EBZ) Ablehnung, Korrektur und erneute Einreichung ohne Doppelbuchung prüfen."
+    },
+    {
+      "id": "Z7",
+      "title": "Bildgebung und Laboranbindung",
+      "status": "Im Labor",
+      "test": "Einen freigegebenen Röntgenbeleg anhand von Akte, Zahn und Prüfsumme zuordnen. Fremdbeleg und Doppelzuordnung sperren. Rubens freigegebenen Laborauftrag an das Testlabor übergeben. Erneut senden und den einmaligen Rücklauf in der Zahntechnik prüfen."
+    }
+  ],
+  "developmentSchema": 25
 }

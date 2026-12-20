@@ -5,6 +5,7 @@ import type { walkthroughs as guideLinks } from '@/content/documentation'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronDown, Download, Search, X } from 'lucide-react'
 import roadmap from '@/content/roadmap.json'
+import { docs } from '@/content/documentation'
 import { current, edition, labSteps } from '@/content/release'
 
 const { groups, history, version, schema } = roadmap
@@ -22,7 +23,13 @@ const chapters = [
 
 const anchor = (label: string) => 'v' + label.replace('.', '-')
 const priorities = groups.filter(group => ['11.0', '12.0', '13.0', '14.0', '15.0'].includes(group.id))
-const prototypes = new Set(['13.0', '14.0', '15.0'])
+const trials: Record<string, { guide: string; next: string }> = {
+  '11.0': { guide: 'practice/', next: 'Formulare, Gebühren und Mahnlauf fachlich und steuerlich prüfen.' },
+  '12.0': { guide: 'practice/#quarterly-test', next: 'Die Testdatei mit gepflegten Regeln und einem unabhängigen Prüfmodul abgleichen.' },
+  '13.0': { guide: 'integrations/#kim', next: 'Signaturen und Zustellung mit einem unabhängigen TI-Partner prüfen.' },
+  '14.0': { guide: 'integrations/#video', next: 'Einen Testmandanten und zwei physische Geräte einsetzen. Die Abrechnung gesondert prüfen.' },
+  '15.0': { guide: 'local-ai/', next: 'Bei 20 Fallpaaren die Korrekturzeit und die fachliche Qualität auf Zielhardware vergleichen.' },
+}
 
 function search(query: string) {
   // Versions are identifiers. A query for 1.1 must not include 1.10 or 11.1.
@@ -37,14 +44,16 @@ function search(query: string) {
     matches(label.match(/^\d+\.\d+/)![0], label, description))
   const future = groups.flatMap(group => {
     const { id, title, summary, goal, steps } = group
-    const whole = matches(id, title, summary) && !(number && id === steps[0].version)
+    const whole = matches(id, title, summary, trials[id]?.next ?? '', trials[id] ? 'Schema ' + roadmap.developmentSchema : '') && !(number && id === steps[0].version)
     const trial = matches(id, ...goal)
     const visible = whole ? steps : steps.filter(s => matches(s.version, s.title, s.action, s.test, s.lab ?? ''))
     if (!trial && !visible.length) return []
     const labEnd = steps.every(step => step.lab) ? steps[steps.length - 1].version : null
     return [{ ...group, start: steps[0].version, labEnd, steps: visible, trial: !!query && trial && !whole && !number }]
   })
-  return { past, future }
+  const dental = roadmap.dentistry.filter(step =>
+    matches(step.id, 'Zahnarztpraxis Zahnmedizin', step.title, step.status, step.test))
+  return { past, future, dental }
 }
 
 function ChapterLinks() {
@@ -72,8 +81,8 @@ export default function Timeline({ walkthroughs }: { walkthroughs: typeof guideL
   const [value, setValue] = useState('')
   const input = useRef<HTMLInputElement>(null)
   const query = value.trim().toLowerCase()
-  const { past, future } = search(query)
-  const count = Number(past.length > 0) + future.length
+  const { past, future, dental } = search(query)
+  const count = Number(past.length > 0) + future.length + Number(dental.length > 0)
 
   function update(text: string) {
     // The search stays visible even when the visitor is near the end of the timeline.
@@ -87,7 +96,7 @@ export default function Timeline({ walkthroughs }: { walkthroughs: typeof guideL
   useEffect(() => {
     function reveal() {
       const id = window.location.hash.slice(1)
-      if (!/^(stand|v\d+-\d+)$/.test(id)) return
+      if (!/^(stand|zahnarztpraxis|v\d+-\d+)$/.test(id)) return
       setValue('')
       requestAnimationFrame(() => {
         const target = document.getElementById(id)
@@ -126,20 +135,20 @@ export default function Timeline({ walkthroughs }: { walkthroughs: typeof guideL
         {!query && (
           <section className="rm-priorities" aria-labelledby="prioritaeten">
             <h2 id="prioritaeten">Was nach {current} Vorrang hat</h2>
-            <p>Für die Psychotherapie stehen Anträge und Abrechnung an erster Stelle.
-              Drei weitere Abläufe kannst du im neuen Quellstand mit Schema 18 bereits mit erfundenen Daten testen.</p>
+            <p>Im Entwicklungszweig mit Schema {roadmap.developmentSchema} gibt es für alle fünf Ziele lokale Proben.
+              Die Nummern bezeichnen geplante Versionen. Die Ergebnisse gelten nur für synthetische Fälle.</p>
             <ol>
               {priorities.map(({ id, title, steps }) => (
                 <li key={id}>
                   <a href={'#' + anchor(id)}>
                     <span>{steps[0].version}–{steps.at(-1)?.version}</span>
-                    <strong>{title}{prototypes.has(id) && <small>Im Test</small>}</strong>
+                    <strong>{title}<small>{id === '15.0' ? 'Teilprobe' : 'Im Labor'}</small></strong>
                     <ArrowRight size={17} aria-hidden />
                   </a>
                 </li>
               ))}
             </ol>
-            <p>Die Versionsnummern sind Planungsziele. Der erste Pilot bleibt auf Physiotherapie begrenzt.</p>
+            <p>Mit drei Musterfällen hat die Testpraxis den Monatsabschluss und den Wiederanlauf geprüft. Weitere Tests decken den Tagesabschluss, datierte Gebührenregeln und Kostenpläne ab. Es folgen abweichende Rechnungsempfänger, Kürzungen je Position und Zahlungswege. Der erste Pilot bleibt auf Physiotherapie begrenzt.</p>
           </section>
         )}
         {past.length > 0 && (
@@ -153,7 +162,7 @@ export default function Timeline({ walkthroughs }: { walkthroughs: typeof guideL
               {!query && <span className="rm-overview">Noras Physiotherapie umfasst sechs Sitzungen und 180 Minuten. Was unterscheidet den deutschen Beleg von dem der erfundenen Insel Auen?</span>}
             </summary>
             <div className="rm-history">
-              <p>Im Quellstand {version} mit Schema {schema} kannst du {labSteps.length} Schritte bis {labSteps.at(-1)?.version} im Labor erproben. Die Freigabe für echte Patientendaten steht aus.</p>
+              <p>In der Basisversion {version} mit Schema {schema} kannst du {labSteps.length} Schritte bis {labSteps.at(-1)?.version} im Labor erproben. Die Freigabe für echte Patientendaten steht aus.</p>
               {!query && <Link className="text-link" href="/funktionen/#landesmodule">Noras Testbelege vergleichen <ArrowRight /></Link>}
               {!query && <h3 className="mt-6 font-semibold">Meilensteine bis 1.5</h3>}
               <dl>
@@ -168,6 +177,26 @@ export default function Timeline({ walkthroughs }: { walkthroughs: typeof guideL
             </div>
           </details>
         )}
+        {dental.length > 0 && (
+          <details className="rm-card" id="zahnarztpraxis" open={!!query}>
+            <summary>
+              <h2>
+                <span className="rm-label"><b>Fachmodule</b> Separater Prüfplan</span>
+                Zahnarztpraxis
+                <ChevronDown aria-hidden="true" />
+              </h2>
+              <span className="rm-overview">Sieben Schritte sind mit synthetischen Fällen erprobbar. Gebühren, Anträge, Bildzuordnung und Laborversand lassen sich im Testbetrieb prüfen. Die fachliche Abnahme steht aus.</span>
+            </summary>
+            <div className="rm-history">
+              <dl>{dental.map(step => (
+                <div key={step.id}>
+                  <dt>{step.id} · {step.status}</dt>
+                  <dd><strong>{step.title}</strong><p>{step.test}</p></dd>
+                </div>
+              ))}</dl>
+            </div>
+          </details>
+        )}
         {future.map(({ id, title, summary, start, labEnd, steps, goal, trial }) => {
           const first = id === '1.6'
           return (
@@ -175,7 +204,7 @@ export default function Timeline({ walkthroughs }: { walkthroughs: typeof guideL
               <summary>
                 <h2>
                   <span className="rm-label">
-                    <b>{first ? start + '–' + labEnd : 'Ziel ' + id}</b> {first ? 'Im Labor' : labEnd ? start + '–' + labEnd + ' im Labor' : prototypes.has(id) ? 'Im Test · Schema 18' : 'Vorschlag ab ' + start}
+                    <b>{first ? start + '–' + labEnd : 'Ziel ' + id}</b> {first ? 'Im Labor' : labEnd ? start + '–' + labEnd + ' im Labor' : trials[id] ? (id === '15.0' ? 'Teilprobe' : 'Lokal geprüft') + ' · Schema ' + roadmap.developmentSchema : 'Vorschlag ab ' + start}
                   </span>
                   {title}
                   <ChevronDown aria-hidden="true" />
@@ -183,6 +212,10 @@ export default function Timeline({ walkthroughs }: { walkthroughs: typeof guideL
                 <span className="rm-overview">{summary}</span>
               </summary>
               <div className="rm-steps">
+                {trials[id] && <div className="rm-copy">
+                  <p><strong>Noch offen</strong>{trials[id].next}</p>
+                  <a className="text-link" href={docs + 'start/' + trials[id].guide} hrefLang="en">Laborprobe nachvollziehen (EN) <ArrowRight /></a>
+                </div>}
                 {steps.map(step => (
                   <details key={step.version} id={step.version === id ? undefined : anchor(step.version)}
                     open={(first && step.version === id) || (id === current && step.version === start) || (!!query && steps.length === 1)}>

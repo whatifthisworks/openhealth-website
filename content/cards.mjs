@@ -1,4 +1,8 @@
 // The generator and the image descriptions share the same headlines.
+export function moduleCard(name) {
+  return { headline: [name], scene: 'Das OpenHealth-Modul vor einer Alpenlandschaft.' }
+}
+
 export const cards = {
   openhealth: {
     headline: ['Offene Praxissoftware.', 'Gemeinsam entwickelt.'],
@@ -12,6 +16,10 @@ export const cards = {
     headline: ['Funktionen für', 'den Praxisalltag'],
     scene: 'Die Praxisübersicht zeigt belegte Termine, Absagen und freie Zeiten.',
   },
+  module: {
+    headline: ['Module für', 'deine Praxis'],
+    scene: 'Der lokale Marktplatz mit einem Beispiel aus der Logopädie.',
+  },
   fachrichtungen: {
     headline: ['Fachmodule für', 'deine Praxis'],
     scene: 'Ein Blick in den Modulkatalog von OpenHealth.',
@@ -19,6 +27,10 @@ export const cards = {
   vergleich: {
     headline: ['Praxissoftware', 'im Vergleich'],
     scene: 'Die Arbeitsliste für Anträge und Kontingente in OpenHealth.',
+  },
+  'wechsel-und-betrieb': {
+    headline: ['Wechsel und Betrieb', 'in deiner Praxis'],
+    scene: 'Die Testpraxis prüft ihre Datensicherung und den Wiederanlauf.',
   },
   entwickler: {
     headline: ['Ein eigenes Modul', 'entwickeln'],
@@ -32,13 +44,13 @@ export const cards = {
     headline: ['Gestalte', 'OpenHealth mit.'],
     scene: 'Ein Dorf am Bergsee mit einer kleinen Lieferdrohne.',
   },
-  impressum: {
-    headline: ['Impressum'],
-    scene: 'Das OpenHealth-Logo über einer Wiese im Alpenvorland.',
-  },
   umfrage: {
     headline: ['Was wünschst du dir', 'von OpenHealth?'],
     scene: 'Die OpenHealth-Umfrage vor einer Alpenlandschaft.',
+  },
+  impressum: {
+    headline: ['Impressum'],
+    scene: 'Das OpenHealth-Logo über einer Wiese im Alpenvorland.',
   },
   datenschutz: {
     headline: ['Datenschutz'],

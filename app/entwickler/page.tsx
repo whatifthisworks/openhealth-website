@@ -9,7 +9,7 @@ import { demoUrl } from '@/content/demo'
 import { edition } from '@/content/release'
 import { pageMetadata } from '@/content/social'
 import roadmap from '@/content/roadmap.json'
-import { docs, walkthroughs } from '@/content/documentation'
+import { designSystem, docs, walkthroughs } from '@/content/documentation'
 import styles from './entwickler.module.css'
 
 export const metadata = pageMetadata('entwickler', {
@@ -24,7 +24,7 @@ function GuideLinks({ links }: { links: [string, string][] }) {
     <ul className={styles.links} aria-label="Englische Dokumentation">
       {links.map(([path, label]) => (
         <li key={path}>
-          <a href={docs + path} hrefLang="en">{label} <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <a href={new URL(path, docs).href} hrefLang="en">{label} <ArrowUpRight size={15} aria-hidden="true" /></a>
         </li>
       ))}
     </ul>
@@ -64,7 +64,7 @@ export default function Entwickler() {
             </a>
           </div>
         }>
-          Erkunde die <a className="underline underline-offset-4" href={demoUrl}>Online-Demo</a> oder entwickle dein erstes Modul mit dem Offline-SDK.
+          Entdecke die <a className="underline underline-offset-4" href="#schnittstellen">medizinischen Schnittstellen</a>, erkunde die <a className="underline underline-offset-4" href={demoUrl}>Online-Demo</a> oder entwickle dein erstes Modul mit dem Offline-SDK.
         </Intro>
       </div>
 
@@ -133,11 +133,42 @@ export default function Entwickler() {
           </a>
         ))}
 
+        <section className={styles.examples} id="schnittstellen">
+          <h2>Offene Schnittstellen im Test</h2>
+          <article>
+            <div>
+              <h3>Sieben Pakete einzeln ausprobieren</h3>
+              <p>BMP für Medikationspläne, GDT für Geräte, LDT für Laborwerte, KVDT für Abrechnungsfelder, Heilmittel für Muster 13, FHIR für Messwerte und DICOM für Studiendaten. Jedes Paket enthält Beispiele und Tests für ein begrenztes Profil.</p>
+              <p>Lade das FHIR-Archiv aus der Dokumentation und führe die Befehle im Downloadordner mit Node.js 24 aus. Dafür genügt ein leeres Testprojekt.</p>
+              <GuideLinks links={[['interfaces/', 'Pakete und Testergebnisse (EN)']]} />
+            </div>
+            <Code name="Terminal · FHIR R4">{'npm install ./openhealth-fhir-0.1.0.tgz\nnpm --prefix node_modules/@openhealth/fhir test'}</Code>
+          </article>
+          <article>
+            <div>
+              <h3>Eine Test-App mit SMART on FHIR verbinden</h3>
+              <p>Der Praxisserver stellt freigegebene Akten über FHIR R4 bereit. Prüfe, welche Ressourcen der Server unterstützt. Erlaube der App den Zugriff auf eine Testakte und versuche anschließend, eine zweite zu lesen. Diese muss gesperrt bleiben.</p>
+              <GuideLinks links={[['start/fhir/', 'App-Zugriff und Transaktionen (EN)']]} />
+            </div>
+            <div>
+              <h3>Ein MRT-Bildarchiv anbinden</h3>
+              <p>Ordne zwölf synthetische Schnittbilder einem MRT-Auftrag zu. Orthanc speichert die Serie, OHIF zeigt sie neben dem Befund an. Prüfe auch, was bei einem abweichenden Untersuchungsdatum geschieht.</p>
+              <GuideLinks links={[['start/imaging/', 'Orthanc und OHIF einrichten (EN)']]} />
+            </div>
+          </article>
+        </section>
+
         <section className={styles.reference}>
           <h2>Weiterführende Dokumentation <span>(EN)</span></h2>
           <GuideLinks links={[
+            ['start/practice/', 'Psychotherapie und Tagesabschluss'],
+            ['start/local-ai/', 'Lokale Modelle vergleichen'],
+            ['start/migration/', 'Datenübernahme erproben'],
+            ['start/integrations/', 'Video, KIM, Hinweise und Anzeigen'],
+            ['start/operations/', 'Wiederanlauf prüfen'],
             ['start/offline/', 'Offline-Übungen'],
             ['architecture/', 'Aufbau der Anwendung'],
+            [designSystem, 'Designsystem'],
             ['api/sessions/', 'Sitzungen und Rechte'],
             ['api/writes/', 'Änderungen und Fehler'],
             ['api/reference/#series', 'Terminserien'],

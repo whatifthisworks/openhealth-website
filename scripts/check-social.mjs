@@ -6,8 +6,12 @@ import { basename, sep } from 'node:path'
 const origin = new URL(process.env.OPENHEALTH_SITE_URL?.trim() || 'https://openhealth.whatifthis.works').origin
 const pagesDir = new URL('../.next/server/app/', import.meta.url)
 const assets = new URL('../public/', import.meta.url)
+const modules = JSON.parse(readFileSync(new URL('../content/modules.json', import.meta.url), 'utf8'))
 const pages = readdirSync(new URL('../app/', import.meta.url), { recursive: true })
   .filter(file => basename(file) === 'page.tsx' && !file.startsWith('admin' + sep))
+  .flatMap(file => file === ['module', '[slug]', 'page.tsx'].join(sep)
+    ? Object.values(modules).map(({ slug }) => file.replace('[slug]', slug))
+    : [file])
   .flatMap(file => file === ['blog', '[slug]', 'page.tsx'].join(sep)
     ? readdirSync(new URL('../content/blog/', import.meta.url)).filter(name => name.endsWith('.json'))
       .map(name => file.replace('[slug]', basename(name, '.json')))
