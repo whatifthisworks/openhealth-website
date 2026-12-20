@@ -2,10 +2,11 @@
 
 import Link from 'next/link'
 import { useRef } from 'react'
-import { ArrowRight, CirclePlay, Search, SearchX, X } from 'lucide-react'
+import { ArrowRight, CirclePlay, Cloud, KeyRound, Search, SearchX, X } from 'lucide-react'
 import { useCatalogFilters } from './filters'
 import Icon from './module-icon'
-import { categories, demoLink, modules, type Module } from './modules'
+import { categories, demoLink, entryRights, modules, type Module } from './modules'
+import access from './access.module.css'
 import styles from './modules.module.css'
 
 const filters = ['Alle', ...categories, 'Mit Demo'] as const
@@ -16,8 +17,10 @@ function normalize(text: string) {
 }
 
 function Card({ item, demoUrl }: { item: Module; demoUrl: string }) {
-  const { name, category, forms, slug } = item
+  const { name, area, forms, slug } = item
   const demo = demoLink(item, demoUrl)
+  const display = item.id === 'paperlesspaper'
+  const AccessIcon = display ? Cloud : KeyRound
   const count = !forms.length ? 'Praxisanzeige' : forms.length === 1 ? '1 Formular' : forms.length + ' Formulare'
 
   return (
@@ -26,12 +29,17 @@ function Card({ item, demoUrl }: { item: Module; demoUrl: string }) {
         <Icon item={item} />
         <div>
           <h2>{name}</h2>
-          <span>{category} · {count}</span>
+          <span>{area === name ? item.category : area} · {count}</span>
         </div>
       </div>
       <img className={styles.preview} src={'/screens/module/' + item.id + '/1.png'}
         alt={'Vorschau von ' + name} width={1440} height={900} loading="lazy" decoding="async" />
       <p>{item.summary}</p>
+      <Link className={access.shortcut} href={'/module/' + slug + '/#zugriffsrechte'}>
+        <AccessIcon size={16} aria-hidden />
+        <span className="sr-only">Zugriffsrechte für {name} · </span>
+        {display ? 'Praxisdaten, Kalender und Cloud' : 'Einträge · ' + entryRights(item)}
+      </Link>
       <div className={styles.actions}>
         <Link className={styles.details} href={'/module/' + slug + '/'} aria-label={'Details zu ' + name}>
           Details <ArrowRight size={17} aria-hidden />
@@ -50,7 +58,7 @@ export default function Catalog({ demoUrl }: { demoUrl: string }) {
   const terms = normalize(query.trim()).split(/\s+/)
   const matches = modules.filter(item => {
     if (filter === 'Mit Demo' ? !item.demo : filter !== 'Alle' && item.category !== filter) return false
-    const text = normalize([item.id, item.name, item.category, item.summary, item.description,
+    const text = normalize([item.id, item.name, item.category, item.area, item.kind, item.keywords, item.summary, item.description,
       ...item.forms.flatMap(form => [form.name, ...form.fields])].join(' '))
     return terms.every(term => text.includes(term))
   })

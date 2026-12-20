@@ -1,9 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
-import { describeSize, PracticeSizeFields, type SizeControls } from './practice-size'
+import { ArrowUpRight, ChevronDown } from 'lucide-react'
+import { describeSize, type PracticeSize } from './practice-size'
 import { type Costs, type Offer, type Practice, noventi, practices, price, softwareOffers, tiExample } from './tariffs'
 import styles from './betrieb.module.css'
 
@@ -21,11 +21,12 @@ function PriceRow({ name, url, note, costs }: { name: string, url?: string, note
   )
 }
 
-type OperatingPlan = SizeControls & { operatingCosts: Costs | null, setup: string }
+type OperatingPlan = { size: PracticeSize, operatingCosts: Costs | null, setup: string }
 
-export function PriceComparison(plan: OperatingPlan) {
+export function PriceComparison({ children, ...plan }: OperatingPlan & { children: ReactNode }) {
   const { operatingCosts, size } = plan
   const [practice, setPractice] = useState<Practice>('physio')
+  const [includeTi, setIncludeTi] = useState(false)
   const [percent, setPercent] = useState(100)
   const [separateLogins, setSeparateLogins] = useState(false)
   const offers = softwareOffers(practice, size.therapists, separateLogins)
@@ -33,45 +34,56 @@ export function PriceComparison(plan: OperatingPlan) {
   const allowance = ti ? ti.allowance * percent / 100 : 0
   return (
     <>
-      <div id="preisvergleich" className={styles.comparison}>
-        <div className="eyebrow">Deutschland · 17. Dezember 2026</div>
-        <h3>Was kostet andere Praxissoftware?</h3>
-        <p><a href="#praxisgroesse">{describeSize(size)}</a> an einem Standort. Bei OpenHealth siehst du deine Betriebskosten, bei den Anbietern die Tarife samt Einrichtung. Zusätzliche Computer zählen wir nicht als Personen. Separate Empfangskonten sind nicht eingerechnet.</p>
-        <div className={styles.buttons} role="group" aria-label="Praxisart für Preise und TI-Pauschale">
-          {(Object.keys(practices) as Practice[]).map(key => (
-            <button key={key} type="button" aria-pressed={practice === key} onClick={() => {
-              if (practice !== key) setPercent(100)
-              setPractice(key)
-            }}>{practices[key]}</button>
-          ))}
-        </div>
-        {practice === 'physio' && size.therapists > 1 && (
-          <label className={styles.logins}>
-            <input type="checkbox" checked={separateLogins} onChange={event => setSeparateLogins(event.target.checked)} />
-            Bei thevea für jeden weiteren Therapeuten ein persönliches Konto einrechnen (je 9,90 € netto pro Monat)
-          </label>
-        )}
-        {practice === 'private' && size.therapists > 1 && (
-          <p className={styles.hint}>Wir vergleichen separate Einzelverträge für jede Person. Bei einer gemeinsamen Praxislizenz kann der Preis abweichen.</p>
-        )}
-        <table className={styles.prices}>
-          <caption className="sr-only">Preisvergleich für {practices[practice]} ohne TI-Anschluss</caption>
-          <thead>
-            <tr><th scope="col">Software und Umfang</th><th scope="col">Einmalig</th><th scope="col">Monatlich</th><th scope="col">Erstes Jahr</th></tr>
-          </thead>
-          <tbody>
-            <PriceRow name="OpenHealth Alpha" costs={operatingCosts}
-              note="0 € Lizenzgebühr. Betrieb inkl. angesetzter Arbeitszeit. Nur für Testdaten, ohne produktive Kassenabrechnung." />
-            {offers.map(({ name, url, note, ...costs }) => (
-              <PriceRow key={name} name={name} url={url} note={note} costs={costs} />
-            ))}
-          </tbody>
-        </table>
-        <p className={styles.hint}>Bruttopreise, Nettoangaben mit <a href="https://www.gesetze-im-internet.de/ustg_1980/__12.html">19 % Umsatzsteuer</a> umgerechnet. Das erste Jahr umfasst zwölf gerundete Monatsbeträge und die Startkosten. Bei den Anbietern können eigene IT, Schulung und zusätzliche Module dazukommen. Der TI-Anschluss ist separat ausgewiesen.</p>
-        {practice === 'psycho' && <p><Link href="/vergleich/">Funktionen von fünf Programmen für Psychotherapie vergleichen</Link></p>}
-        <Funding practice={practice} example={ti} allowance={allowance} percent={percent} setPercent={setPercent} />
+      <div className={styles.buttons} role="group" aria-label="Praxisart für Preise und TI-Pauschale">
+        {(Object.keys(practices) as Practice[]).map(key => (
+          <button key={key} type="button" aria-pressed={practice === key} onClick={() => {
+            if (practice !== key) setPercent(100)
+            setPractice(key)
+          }}>{practices[key]}</button>
+        ))}
       </div>
-      <Savings {...plan} practice={practice} offers={offers} ti={ti} allowance={allowance} />
+      {practice === 'physio' && size.therapists > 1 && (
+        <label className={styles.logins}>
+          <input type="checkbox" checked={separateLogins} onChange={event => setSeparateLogins(event.target.checked)} />
+          Bei thevea für jeden weiteren Therapeuten ein persönliches Konto einrechnen (je 9,90 € netto pro Monat)
+        </label>
+      )}
+      {practice === 'private' && size.therapists > 1 && (
+        <p className={styles.hint}>Wir vergleichen separate Einzelverträge für jede Person. Bei einer gemeinsamen Praxislizenz kann der Preis abweichen.</p>
+      )}
+      {children}
+      <Savings {...plan} practice={practice} offers={offers} ti={includeTi ? ti : null} allowance={includeTi ? allowance : 0} />
+      <details className={styles.panel}>
+        <summary>Tarife und Quellen <ChevronDown aria-hidden /></summary>
+        <div id="preisvergleich">
+          <p>Deutschland, Stand 17. Dezember 2026. <a href="#praxisgroesse">{describeSize(size)}</a> an einem Standort. Zusätzliche Computer zählen wir nicht als Personen. Separate Empfangskonten sind nicht eingerechnet.</p>
+          <table className={styles.prices}>
+            <caption className="sr-only">Preisvergleich für {practices[practice]} ohne TI-Anschluss</caption>
+            <thead>
+              <tr><th scope="col">Software und Umfang</th><th scope="col">Einmalig</th><th scope="col">Monatlich</th><th scope="col">Erstes Jahr</th></tr>
+            </thead>
+            <tbody>
+              <PriceRow name="OpenHealth Alpha" costs={operatingCosts}
+                note="0 € Lizenzgebühr. Betrieb inkl. angesetzter Arbeitszeit. Nur für Testdaten, ohne produktive Kassenabrechnung." />
+              {offers.map(({ name, url, note, ...costs }) => (
+                <PriceRow key={name} name={name} url={url} note={note} costs={costs} />
+              ))}
+            </tbody>
+          </table>
+          <p className={styles.hint}>Bruttopreise, Nettoangaben mit <a href="https://www.gesetze-im-internet.de/ustg_1980/__12.html">19 % Umsatzsteuer</a> umgerechnet. Das erste Jahr umfasst zwölf gerundete Monatsbeträge und die Startkosten. Bei den Anbietern können eigene IT, Schulung und zusätzliche Module dazukommen. Die Tabelle zeigt Preise ohne TI-Anschluss.</p>
+          {practice === 'psycho' && <p><Link href="/vergleich/">Funktionen von fünf Programmen für Psychotherapie vergleichen</Link></p>}
+        </div>
+      </details>
+      <details className={styles.panel}>
+        <summary>TI-Anschluss und Förderung <ChevronDown aria-hidden /></summary>
+        <div id="ti-pauschale">
+          {ti && <label className={styles.logins}>
+            <input type="checkbox" checked={includeTi} onChange={event => setIncludeTi(event.target.checked)} />
+            TI-Kosten und Förderung für alle Tarife im Vergleich berücksichtigen
+          </label>}
+          <Funding practice={practice} example={ti} allowance={allowance} percent={percent} setPercent={setPercent} />
+        </div>
+      </details>
     </>
   )
 }
@@ -81,7 +93,7 @@ function Funding({ practice, example, allowance, percent, setPercent }: {
 }) {
   if (!example) {
     return (
-      <div className={styles.funding} id="ti-pauschale">
+      <div className={styles.funding}>
         <h3>Was zahlen die Krankenkassen?</h3>
         <p>Für eine reine Privatpraxis kalkulieren wir mit <strong>0 € TI-Pauschale</strong>. Die hier gezeigte Finanzierung durch die gesetzlichen Krankenkassen setzt eine Teilnahme an der gesetzlichen Versorgung voraus.</p>
       </div>
@@ -90,7 +102,7 @@ function Funding({ practice, example, allowance, percent, setPercent }: {
   const year = example.once + 12 * example.monthly
   const balance = year - 12 * allowance
   return (
-    <div className={styles.funding} id="ti-pauschale">
+    <div className={styles.funding}>
       <div>
         <h3>Was zahlen die Krankenkassen?</h3>
         <p>Die gesetzlichen Krankenkassen beteiligen sich an Anschluss und Betrieb der Telematikinfrastruktur (TI). Die Pauschale ist kein Zuschuss zur Softwarelizenz. <strong>Für die OpenHealth-Alpha rechnen wir mit 0 €</strong>, weil der produktive TI-Anschluss fehlt.</p>
@@ -138,10 +150,10 @@ function crossover(start: number, monthly: number) {
   return 'Ab Monat ' + month + (monthly > 0 ? ' günstiger' : ' teurer')
 }
 
-function Savings({ practice, operatingCosts, setup, ti, allowance, offers, size, onSizeChange }: OperatingPlan & {
+function Savings({ practice, operatingCosts, setup, ti, allowance, offers, size }: OperatingPlan & {
   practice: Practice, ti: Costs | null, allowance: number, offers: Offer[]
 }) {
-  const [years, setYears] = useState(1)
+  const [years, setYears] = useState(3)
   const months = years * 12
   const tiCosts = ti ? ti.once + months * ti.monthly : 0
   const funding = months * allowance
@@ -151,16 +163,6 @@ function Savings({ practice, operatingCosts, setup, ti, allowance, offers, size,
 
   return (
     <div id="ersparnis" className={styles.comparison}>
-      <div className="eyebrow">Modellrechnung · {practices[practice]}</div>
-      <h3>Wie viel könntest du mit OpenHealth sparen?</h3>
-      {ti ? (
-        <p>Angenommen, OpenHealth ist für den Praxisbetrieb mit TI freigegeben.
-          Bei gleichen Anschlusskosten und gleicher Kassenpauschale hängt deine Ersparnis vom Eigenbetrieb und dem jeweiligen Softwaretarif ab.</p>
-      ) : (
-        <p>Für eine reine Privatpraxis vergleichen wir die Betriebskosten und Tarife ohne TI-Anschluss und ohne Kassenpauschale.</p>
-      )}
-      <p className={styles.adjust}><a href="#kosten">Betriebskosten ändern</a><a href="#preisvergleich">Praxisart ändern</a>{ti && <a href="#ti-pauschale">Förderung ändern</a>}</p>
-      <PracticeSizeFields size={size} onSizeChange={onSizeChange} />
       <div className={styles.buttons + ' ' + styles.duration} role="group" aria-label="Vergleichszeitraum">
         {[1, 3, 5].map(duration => (
           <button key={duration} type="button" aria-pressed={years === duration} onClick={() => setYears(duration)}>
@@ -168,6 +170,8 @@ function Savings({ practice, operatingCosts, setup, ti, allowance, offers, size,
           </button>
         ))}
       </div>
+      <p className={styles.hint}>Modellrechnung für {practices[practice]} {ti ? 'mit gleicher TI-Förderung und gleichen Anschlusskosten für alle Tarife' : 'ohne TI-Anschluss'}.
+        Die Leistungen unterscheiden sich. Die Alpha ist nur für Testdaten und unterstützt keine produktive Kassenabrechnung.</p>
       <div aria-live="polite" aria-atomic="true">
         {ti && <dl className={styles.calculation}>
           <div><dt>TI-Kosten für {months} Monate</dt><dd>{price(tiCosts)}</dd></div>
@@ -184,7 +188,7 @@ function Savings({ practice, operatingCosts, setup, ti, allowance, offers, size,
               <tr>
                 <th scope="row">OpenHealth<span>{setup}</span><span>{describeSize(size)}</span></th>
                 <td><span>Gesamt für {months} Monate</span>{price(total(operatingCosts))}</td>
-                <td colSpan={2}>Deine Vergleichsbasis</td>
+                <td colSpan={2}>0 € Lizenzgebühren</td>
               </tr>
               {competitors.map(offer => {
                 const saving = total(offer) - total(operatingCosts)
@@ -204,7 +208,7 @@ function Savings({ practice, operatingCosts, setup, ti, allowance, offers, size,
               })}
             </tbody>
           </table>
-        ) : <p>Für den Vergleich bitte <a href="#kosten">gültige Betriebskosten eingeben oder ein Beispiel wählen</a>.</p>}
+        ) : <p>Für den Vergleich bitte <a href="#praxisgroesse">gültige Betriebskosten eingeben oder ein Beispiel wählen</a>.</p>}
         {hasSurplus && <p className={styles.hint}>Ein negativer Gesamtbetrag bedeutet, dass die Pauschale die hier erfassten Kosten übersteigt. Weitere Kosten können hinzukommen.</p>}
       </div>
       <p className={styles.hint}>Die Gesamtsumme enthält die Startkosten{ti && ' und den TI-Anschluss abzüglich der Kassenpauschale'}. Der Monatsvergleich berücksichtigt nur laufende Kosten.

@@ -1,13 +1,25 @@
 {
   "billing": {
     "slug": "privatabrechnung",
+    "category": "Praxisalltag",
+    "kind": "Praxisverwaltung",
+    "area": "Abrechnung",
+    "keywords": "Privatrechnung Zahlungen Honorar",
+    "optional": [],
+    "requirement": "",
     "name": "Privatabrechnung",
     "version": "1.2.0",
     "description": "Private Leistungen erfassen, Rechnungen erstellen und stornieren, Zahlungen und Erstattungen abgleichen. Nur für Testdaten, ohne Versand und Bankzugriff.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "service",
     "forms": [
       {
+        "id": "service",
         "name": "Leistung",
         "fields": [
           "Leistungsziffer",
@@ -19,6 +31,7 @@
         ]
       },
       {
+        "id": "draft",
         "name": "Rechnungsentwurf",
         "fields": [
           "Entwurfskennung",
@@ -29,6 +42,7 @@
         ]
       },
       {
+        "id": "invoice",
         "name": "Rechnung",
         "fields": [
           "Entwurf",
@@ -40,6 +54,7 @@
         ]
       },
       {
+        "id": "cancellation",
         "name": "Storno",
         "fields": [
           "Rechnung",
@@ -50,6 +65,7 @@
         ]
       },
       {
+        "id": "payment",
         "name": "Zahlung",
         "fields": [
           "Rechnung",
@@ -67,13 +83,27 @@
   },
   "dental-lab": {
     "slug": "zahntechnik",
+    "category": "Medizin",
+    "kind": "Fachmodul",
+    "area": "Zahnmedizin",
+    "keywords": "Zahnarztpraxis Dentallabor Zahnersatz",
+    "optional": [
+      "dentistry"
+    ],
+    "requirement": "",
     "name": "Zahntechnik",
     "version": "1.0.0",
     "description": "Zahntechnische Arbeiten mit Zahn oder Region, Material, Farbe und Wunschtermin erfassen. Rückläufe dem Laborauftrag zuordnen und die Eingangsprüfung dokumentieren. Kein Versand und keine Abrechnung.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "none",
     "forms": [
       {
+        "id": "order",
         "name": "Laborauftrag",
         "fields": [
           "Auftragsnummer",
@@ -88,6 +118,7 @@
         ]
       },
       {
+        "id": "delivery",
         "name": "Laborrücklauf",
         "fields": [
           "Lieferschein oder Eingangsnummer",
@@ -98,6 +129,7 @@
         ]
       },
       {
+        "id": "review",
         "name": "Eingangsprüfung",
         "fields": [
           "Prüfergebnis",
@@ -113,13 +145,29 @@
   },
   "dentistry": {
     "slug": "zahnmedizin",
+    "category": "Medizin",
+    "kind": "Fachmodul",
+    "area": "Zahnmedizin",
+    "keywords": "Zahnarztpraxis Zahnarzt Zahnakte",
+    "optional": [
+      "dental-lab",
+      "patient-intake",
+      "billing"
+    ],
+    "requirement": "Für die Zuordnung eines Laborauftrags wird Zahntechnik benötigt.",
     "name": "Zahnmedizin",
     "version": "1.3.0",
     "description": "Zahnschema, Behandlungsverlauf, Recall, Prophylaxe, Parodontologie und Heil- und Kostenpläne. Bildbelege, BEMA- und GOZ-Auswahl sowie Testaustausch für KZV, EBZ und Dentallabor. Nur für synthetische Testfälle.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "none",
     "forms": [
       {
+        "id": "finding",
         "name": "Zahnbefund",
         "fields": [
           "Zahnnummer (FDI)",
@@ -132,6 +180,7 @@
         ]
       },
       {
+        "id": "plan",
         "name": "Behandlungsplan",
         "fields": [
           "Bezeichnung",
@@ -142,6 +191,7 @@
         ]
       },
       {
+        "id": "treatment",
         "name": "Behandlung",
         "fields": [
           "Behandlungsschritt",
@@ -153,6 +203,7 @@
         ]
       },
       {
+        "id": "recall",
         "name": "Wiedervorlage",
         "fields": [
           "Anlass",
@@ -163,6 +214,7 @@
         ]
       },
       {
+        "id": "response",
         "name": "Recall-Rückmeldung",
         "fields": [
           "Ergebnis",
@@ -172,6 +224,7 @@
         ]
       },
       {
+        "id": "prevention",
         "name": "Prophylaxe",
         "fields": [
           "Anlass",
@@ -184,6 +237,7 @@
         ]
       },
       {
+        "id": "perio",
         "name": "Parodontalbefund",
         "fields": [
           "Zahnnummer (FDI)",
@@ -202,6 +256,7 @@
         ]
       },
       {
+        "id": "cost-plan",
         "name": "Heil- und Kostenplan",
         "fields": [
           "Bezeichnung",
@@ -220,6 +275,7 @@
         ]
       },
       {
+        "id": "cost-decision",
         "name": "Entscheidung zum Kostenplan",
         "fields": [
           "Entscheidung der Patientin oder des Patienten",
@@ -230,6 +286,7 @@
         ]
       },
       {
+        "id": "lab-link",
         "name": "Laborzuordnung",
         "fields": [
           "Heil- und Kostenplan mit Fassung",
@@ -238,6 +295,7 @@
         ]
       },
       {
+        "id": "bema",
         "name": "BEMA-Prüfposition",
         "fields": [
           "Leistungsnummer",
@@ -252,6 +310,7 @@
         ]
       },
       {
+        "id": "goz",
         "name": "GOZ-Prüfposition",
         "fields": [
           "Leistungsnummer",
@@ -266,6 +325,7 @@
         ]
       },
       {
+        "id": "image",
         "name": "Bildzuordnung",
         "fields": [
           "Bildart",
@@ -283,6 +343,7 @@
         ]
       },
       {
+        "id": "kzv",
         "name": "KZV-Prüffall",
         "fields": [
           "Testfallnummer",
@@ -297,6 +358,7 @@
         ]
       },
       {
+        "id": "kzv-reply",
         "name": "KZV-Prüfantwort",
         "fields": [
           "Ergebnis",
@@ -307,6 +369,7 @@
         ]
       },
       {
+        "id": "ebz",
         "name": "EBZ-Testantrag",
         "fields": [
           "Testfallnummer",
@@ -321,6 +384,7 @@
         ]
       },
       {
+        "id": "ebz-reply",
         "name": "EBZ-Testentscheidung",
         "fields": [
           "Ergebnis",
@@ -331,6 +395,7 @@
         ]
       },
       {
+        "id": "lab-send",
         "name": "Laborfreigabe",
         "fields": [
           "Testfallnummer",
@@ -345,6 +410,7 @@
         ]
       },
       {
+        "id": "lab-send-reply",
         "name": "Laborantwort",
         "fields": [
           "Ergebnis",
@@ -360,13 +426,27 @@
   },
   "family-care": {
     "slug": "hausarzt-verlauf",
+    "category": "Medizin",
+    "kind": "Fachmodul",
+    "area": "Hausarztmedizin",
+    "keywords": "Hausarztpraxis Allgemeinmedizin Befundprüfung Wiedervorlage",
+    "optional": [
+      "general-practice"
+    ],
+    "requirement": "",
     "name": "Hausarzt · Verlauf",
     "version": "1.0.0",
     "description": "Medikation, Impfungen und Programme im Verlauf dokumentieren. Laborbefunde zuordnen und Kenntnisnahme sowie Wiedervorlagen festhalten. Ergänzt die Hausarztpraxis ohne automatischen Datenabruf.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "none",
     "forms": [
       {
+        "id": "case",
         "name": "Betreuung",
         "fields": [
           "Betreuungsanlass",
@@ -377,6 +457,7 @@
         ]
       },
       {
+        "id": "medication",
         "name": "Medikationshistorie",
         "fields": [
           "Präparat laut Quelle",
@@ -388,6 +469,7 @@
         ]
       },
       {
+        "id": "lab",
         "name": "Laborzuordnung",
         "fields": [
           "Auftragsnummer oder Probenkennung",
@@ -401,6 +483,7 @@
         ]
       },
       {
+        "id": "review",
         "name": "Kenntnisnahme",
         "fields": [
           "Prüfstand",
@@ -411,6 +494,7 @@
         ]
       },
       {
+        "id": "vaccination",
         "name": "Impfverlauf",
         "fields": [
           "Impfstoff laut Quelle",
@@ -422,6 +506,7 @@
         ]
       },
       {
+        "id": "programme",
         "name": "Programmverlauf",
         "fields": [
           "Programm oder DMP",
@@ -433,6 +518,7 @@
         ]
       },
       {
+        "id": "recall",
         "name": "Wiedervorlage",
         "fields": [
           "Prüfauftrag",
@@ -444,6 +530,7 @@
         ]
       },
       {
+        "id": "resolution",
         "name": "Rückmeldung",
         "fields": [
           "Stand",
@@ -458,13 +545,31 @@
   },
   "general-practice": {
     "slug": "hausarztpraxis",
+    "category": "Medizin",
+    "kind": "Fachmodul",
+    "area": "Hausarztmedizin",
+    "keywords": "Hausarztpraxis Allgemeinmedizin Laborbefund",
+    "optional": [
+      "family-care",
+      "patient-intake",
+      "billing",
+      "hmv",
+      "kim"
+    ],
+    "requirement": "",
     "name": "Hausarztpraxis",
     "version": "1.1.0",
     "description": "Diagnosen, Medikation, Laborbefunde, Körpermaße, Impfungen und DMP-Verlauf erfassen.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "all",
     "forms": [
       {
+        "id": "medication",
         "name": "Medikation",
         "fields": [
           "Präparat oder Wirkstoff",
@@ -475,6 +580,7 @@
         ]
       },
       {
+        "id": "lab",
         "name": "Laborbefund",
         "fields": [
           "Parameter",
@@ -486,6 +592,7 @@
         ]
       },
       {
+        "id": "vaccination",
         "name": "Impfung",
         "fields": [
           "Impfstoff",
@@ -496,6 +603,7 @@
         ]
       },
       {
+        "id": "dmp",
         "name": "DMP-Verlauf",
         "fields": [
           "Programm",
@@ -505,6 +613,7 @@
         ]
       },
       {
+        "id": "diagnosis",
         "name": "Diagnose",
         "fields": [
           "Diagnose",
@@ -515,6 +624,7 @@
         ]
       },
       {
+        "id": "weight",
         "name": "Körpergewicht",
         "fields": [
           "Körpergewicht in Gramm",
@@ -522,6 +632,7 @@
         ]
       },
       {
+        "id": "height",
         "name": "Körpergröße",
         "fields": [
           "Körpergröße in Millimetern",
@@ -533,13 +644,25 @@
   },
   "gespraech": {
     "slug": "gespraechsprotokoll",
+    "category": "Praxisalltag",
+    "kind": "Vorlage",
+    "area": "Gespräch",
+    "keywords": "Protokoll Vereinbarung",
+    "optional": [],
+    "requirement": "",
     "name": "Gesprächsprotokoll",
     "version": "1.0.0",
     "description": "Gespräch und Vereinbarungen dokumentieren.",
     "author": "Beispielpraxis",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "all",
     "forms": [
       {
+        "id": "protokoll",
         "name": "Gespräch",
         "fields": [
           "Datum",
@@ -551,13 +674,25 @@
   },
   "hmv": {
     "slug": "heilmittel-verordnen",
+    "category": "Verordnungen",
+    "kind": "Fachmodul",
+    "area": "Verordnungen",
+    "keywords": "Heilmittelverordnung Muster 13 ärztlich",
+    "optional": [],
+    "requirement": "",
     "name": "Heilmittel verordnen",
     "version": "1.0.0",
     "description": "Ärztliche Testverordnung für alle fünf Heilmittelbereiche. Benötigt den lokalen KBV-Prüfbestand und die Demo. Kein Praxiseinsatz.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "none",
     "forms": [
       {
+        "id": "prescription",
         "name": "Heilmittelverordnung",
         "fields": [
           "Vorgang",
@@ -569,13 +704,25 @@
   },
   "kim": {
     "slug": "kim-entwuerfe",
+    "category": "Praxisalltag",
+    "kind": "Integration",
+    "area": "Kommunikation",
+    "keywords": "KIM Labor EML",
+    "optional": [],
+    "requirement": "Nur lokale Entwürfe. Der TI-Versand ist nicht verfügbar.",
     "name": "KIM-Entwürfe",
     "version": "1.0.0",
     "description": "Korrespondenz für die manuelle Weiterbearbeitung vorbereiten. Entwürfe bleiben lokal, ohne TI-Versand.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "all",
     "forms": [
       {
+        "id": "draft",
         "name": "Nachrichtenentwurf",
         "fields": [
           "Betreff",
@@ -589,13 +736,28 @@
   },
   "naturopathy": {
     "slug": "heilpraktiker",
+    "category": "Medizin",
+    "kind": "Fachmodul",
+    "area": "Heilpraktikerpraxis",
+    "keywords": "Naturheilkunde",
+    "optional": [
+      "billing",
+      "patient-intake"
+    ],
+    "requirement": "",
     "name": "Heilpraktiker",
     "version": "1.0.0",
     "description": "Individuelle Anliegen, vereinbarte Privatleistungen, Termine und Briefentwürfe festhalten. Für eine gesondert geprüfte Abrechnung das Modul Privatabrechnung verwenden.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "none",
     "forms": [
       {
+        "id": "intake",
         "name": "Erstgespräch",
         "fields": [
           "Anliegen",
@@ -606,6 +768,7 @@
         ]
       },
       {
+        "id": "agreement",
         "name": "Privatvereinbarung",
         "fields": [
           "Privatleistung laut Vereinbarung",
@@ -617,6 +780,7 @@
         ]
       },
       {
+        "id": "visit",
         "name": "Verlauf",
         "fields": [
           "Leistungsstand",
@@ -628,6 +792,7 @@
         ]
       },
       {
+        "id": "letter",
         "name": "Briefentwurf",
         "fields": [
           "Betreff",
@@ -638,6 +803,7 @@
         ]
       },
       {
+        "id": "review",
         "name": "Briefprüfung",
         "fields": [
           "Entscheidung",
@@ -652,13 +818,28 @@
   },
   "occupational-therapy": {
     "slug": "ergotherapie",
+    "category": "Therapie",
+    "kind": "Fachmodul",
+    "area": "Ergotherapie",
+    "keywords": "Heilmittel Alltagsziele Verordnung Serientermine Leistungsnachweis",
+    "optional": [
+      "billing",
+      "patient-intake"
+    ],
+    "requirement": "",
     "name": "Ergotherapie",
-    "version": "1.1.0",
-    "description": "Alltagsbefunde, Ziele und Maßnahmen bis zum Abschlussbericht dokumentieren. Geänderte Ziele bleiben im Verlauf vergleichbar.",
+    "version": "1.2.0",
+    "description": "Alltagsbefunde, Ziele und Maßnahmen bis zum Abschlussbericht dokumentieren. Geänderte Ziele bleiben im Verlauf vergleichbar. Verordnungen, Serientermine und Leistungsnachweise getrennt vom Fachverlauf verwalten.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "none",
     "forms": [
       {
+        "id": "assessment",
         "name": "Alltagsbefund",
         "fields": [
           "Betätigung oder Alltagssituation",
@@ -670,6 +851,7 @@
         ]
       },
       {
+        "id": "goal",
         "name": "Zielvereinbarung",
         "fields": [
           "Beobachtbares Alltagsziel",
@@ -683,6 +865,7 @@
         ]
       },
       {
+        "id": "session",
         "name": "Maßnahme",
         "fields": [
           "Durchgeführte Maßnahme",
@@ -694,6 +877,7 @@
         ]
       },
       {
+        "id": "evaluation",
         "name": "Zielabgleich",
         "fields": [
           "Zielerreichung",
@@ -704,6 +888,7 @@
         ]
       },
       {
+        "id": "report",
         "name": "Ergotherapiebericht",
         "fields": [
           "Art",
@@ -713,19 +898,79 @@
           "Befund, Verlauf und Ergebnis",
           "Absprachen zur weiteren Betreuung"
         ]
+      },
+      {
+        "id": "series",
+        "name": "Verordnung",
+        "fields": [
+          "Bezeichnung der Verordnung",
+          "Verordnung vom",
+          "Verordnete Einheiten",
+          "Heilmittel",
+          "Therapieziel",
+          "Verordnungsnummer",
+          "Verordnende Stelle"
+        ]
+      },
+      {
+        "id": "assignment",
+        "name": "Terminzuordnung",
+        "fields": [
+          "Verordnung",
+          "Maßnahme",
+          "Terminkennung",
+          "Terminversion",
+          "Leistungsnachweis",
+          "Prüfvermerk zum zusätzlichen Kontakt"
+        ]
+      },
+      {
+        "id": "proof",
+        "name": "Leistungsnachweis",
+        "fields": [
+          "Verordnung",
+          "Maßnahme",
+          "Nachweisvermerk"
+        ]
+      },
+      {
+        "id": "close",
+        "name": "Abschluss",
+        "fields": [
+          "Verordnung",
+          "Abschlussart",
+          "Begründung",
+          "Abgeglichene Einheiten"
+        ]
       }
     ],
     "dependencies": []
   },
   "ophthalmology": {
     "slug": "augenheilkunde",
+    "category": "Medizin",
+    "kind": "Fachmodul",
+    "area": "Augenheilkunde",
+    "keywords": "Augenarzt Ophthalmologie",
+    "optional": [
+      "billing",
+      "patient-intake",
+      "kim"
+    ],
+    "requirement": "",
     "name": "Augenheilkunde",
     "version": "1.0.0",
     "description": "Messreihen je Auge mit Gerätekennung und Zuständigkeit erfassen. Messqualität, Befund und Arztbrief getrennt dokumentieren. Manuelle Eingabe ohne Gerätesteuerung.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "none",
     "forms": [
       {
+        "id": "series",
         "name": "Messreihe",
         "fields": [
           "Bezeichnung der Messreihe",
@@ -738,6 +983,7 @@
         ]
       },
       {
+        "id": "sample",
         "name": "Messpunkt",
         "fields": [
           "Messkennung",
@@ -751,6 +997,7 @@
         ]
       },
       {
+        "id": "finding",
         "name": "Befund",
         "fields": [
           "Kurzbezeichnung",
@@ -762,6 +1009,7 @@
         ]
       },
       {
+        "id": "letter",
         "name": "Arztbrief",
         "fields": [
           "Betreff",
@@ -772,6 +1020,7 @@
         ]
       },
       {
+        "id": "review",
         "name": "Briefprüfung",
         "fields": [
           "Entscheidung",
@@ -786,23 +1035,43 @@
   },
   "paperlesspaper": {
     "slug": "praxisdisplays-paperlesspaper",
+    "category": "Praxisalltag",
+    "kind": "Integration",
+    "area": "Praxisdisplays",
+    "keywords": "E-Paper Türschilder",
+    "optional": [],
+    "requirement": "",
     "name": "Praxisdisplays · paperlesspaper",
     "version": "1.0.0",
     "description": "Die Praxisleitung richtet unter Praxisdisplays E-Paper-Rahmen ein. Nur freigegebene Schilder werden als Bild an die paperlesspaper Cloud gesendet. Kein Zugriff auf Patientenakten.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [],
+    "treatmentAccess": "none",
     "forms": [],
     "dependencies": []
   },
   "patient-intake": {
     "slug": "patientenaufnahme",
+    "category": "Praxisalltag",
+    "kind": "Praxisverwaltung",
+    "area": "Aufnahme",
+    "keywords": "Anmeldung Warteliste",
+    "optional": [],
+    "requirement": "",
     "name": "Patientenaufnahme",
     "version": "1.0.0",
     "description": "Anfragen vor der Aktenanlage, Warteliste und digitale Aufnahme. Vertrauliche Antworten erst nach persönlicher Prüfung in die Akte übernehmen.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "none",
     "forms": [
       {
+        "id": "admission",
         "name": "Aufnahmebogen",
         "fields": [
           "Geprüft am",
@@ -817,13 +1086,29 @@
   },
   "physiotherapy": {
     "slug": "physiotherapie",
+    "category": "Therapie",
+    "kind": "Fachmodul",
+    "area": "Physiotherapie",
+    "keywords": "Krankengymnastik Heilmittel Serien",
+    "optional": [
+      "remedies",
+      "billing",
+      "patient-intake"
+    ],
+    "requirement": "",
     "name": "Physiotherapie",
     "version": "1.1.0",
     "description": "Verordnungen aufnehmen, Termine mit Sitzungen verbinden und bestätigte Einheiten mit dem Bericht abgleichen. Mit Übungsplan, Zwischenbefund und Abschluss.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "all",
     "forms": [
       {
+        "id": "series",
         "name": "Verordnung",
         "fields": [
           "Bezeichnung der Verordnung",
@@ -836,6 +1121,7 @@
         ]
       },
       {
+        "id": "session",
         "name": "Sitzung",
         "fields": [
           "Behandlungsdatum",
@@ -850,6 +1136,7 @@
         ]
       },
       {
+        "id": "plan",
         "name": "Übungsplan",
         "fields": [
           "Verordnung",
@@ -859,6 +1146,7 @@
         ]
       },
       {
+        "id": "interim",
         "name": "Zwischenbefund",
         "fields": [
           "Verordnung",
@@ -867,6 +1155,7 @@
         ]
       },
       {
+        "id": "report",
         "name": "Bericht",
         "fields": [
           "Verordnung",
@@ -875,6 +1164,7 @@
         ]
       },
       {
+        "id": "proof",
         "name": "Leistungsnachweis",
         "fields": [
           "Verordnung",
@@ -885,6 +1175,7 @@
         ]
       },
       {
+        "id": "close",
         "name": "Abschluss",
         "fields": [
           "Verordnung",
@@ -899,13 +1190,29 @@
   },
   "private-therapy": {
     "slug": "privatpraxis",
+    "category": "Therapie",
+    "kind": "Erweiterung",
+    "area": "Psychotherapie",
+    "keywords": "Psychotherapeutische Privatpraxis Privatfall PKV Beihilfe Selbstzahlung",
+    "optional": [
+      "psychometry",
+      "therapy-group",
+      "patient-intake"
+    ],
+    "requirement": "",
     "name": "Privatpraxis",
     "version": "1.2.0",
     "description": "Privatfälle, Praxiswechsel, Behandlung, Diagnostik, Kontakt, Abrechnung und Berichtsübergabe. Nur synthetische Testfälle.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "none",
     "forms": [
       {
+        "id": "casefile",
         "name": "Privatfall",
         "fields": [
           "Antragskennung",
@@ -920,6 +1227,7 @@
         ]
       },
       {
+        "id": "approval",
         "name": "Kostenzusage oder Vereinbarung",
         "fields": [
           "Antragskennung",
@@ -932,6 +1240,7 @@
         ]
       },
       {
+        "id": "posting",
         "name": "Leistungszuordnung",
         "fields": [
           "Datum",
@@ -942,6 +1251,7 @@
         ]
       },
       {
+        "id": "reminder",
         "name": "Mahnwesen",
         "fields": [
           "Rechnungskennung",
@@ -952,6 +1262,7 @@
         ]
       },
       {
+        "id": "migration",
         "name": "Praxiswechsel",
         "fields": [
           "Übernommen am",
@@ -967,6 +1278,7 @@
         ]
       },
       {
+        "id": "legacybill",
         "name": "Rechnungen aus der Vorpraxis",
         "fields": [
           "Import",
@@ -977,6 +1289,7 @@
         ]
       },
       {
+        "id": "pathway",
         "name": "Behandlungsverlauf",
         "fields": [
           "Datum",
@@ -992,6 +1305,7 @@
         ]
       },
       {
+        "id": "review",
         "name": "Quartalsabgleich",
         "fields": [
           "Prüftag",
@@ -1004,6 +1318,7 @@
         ]
       },
       {
+        "id": "dispatch",
         "name": "Berichtsübergabe",
         "fields": [
           "Erfasst am",
@@ -1020,6 +1335,7 @@
         ]
       },
       {
+        "id": "measurement",
         "name": "Testverlauf",
         "fields": [
           "Kontingent",
@@ -1038,6 +1354,7 @@
         ]
       },
       {
+        "id": "contact",
         "name": "Kontaktfreigabe",
         "fields": [
           "Kontingent",
@@ -1049,6 +1366,7 @@
         ]
       },
       {
+        "id": "evidence",
         "name": "Berichtsprüfung",
         "fields": [
           "Kontingent",
@@ -1078,13 +1396,25 @@
   },
   "psychometry": {
     "slug": "testdiagnostik",
+    "category": "Therapie",
+    "kind": "Erweiterung",
+    "area": "Psychotherapie",
+    "keywords": "Psychometrie Tests Fragebogen",
+    "optional": [],
+    "requirement": "",
     "name": "Testdiagnostik",
     "version": "1.0.0",
     "description": "Psychotherapie · Testwerte, eigene Fragebögen, wiederkehrende Aufgaben und freiwillig geteilte Tagebucheinträge.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "none",
     "forms": [
       {
+        "id": "assessment",
         "name": "Testwerte",
         "fields": [
           "Instrument",
@@ -1096,6 +1426,7 @@
         ]
       },
       {
+        "id": "questionnaire",
         "name": "Eigener Fragebogen",
         "fields": [
           "Titel",
@@ -1109,6 +1440,7 @@
         ]
       },
       {
+        "id": "response",
         "name": "Antwortbogen",
         "fields": [
           "Fragebogen",
@@ -1120,6 +1452,7 @@
         ]
       },
       {
+        "id": "exercise",
         "name": "Aufgabe und Material",
         "fields": [
           "Titel",
@@ -1130,6 +1463,7 @@
         ]
       },
       {
+        "id": "diary",
         "name": "Geteilter Tagebucheintrag",
         "fields": [
           "Bereich",
@@ -1145,13 +1479,30 @@
   },
   "psychotherapy": {
     "slug": "psychotherapie",
+    "category": "Therapie",
+    "kind": "Fachmodul",
+    "area": "Psychotherapie",
+    "keywords": "Psychotherapeutisch Antrag Bewilligung Kontingent",
+    "optional": [
+      "psychotherapy-care",
+      "therapy-group",
+      "psychometry",
+      "patient-intake"
+    ],
+    "requirement": "",
     "name": "Psychotherapie",
     "version": "1.2.0",
     "description": "Anträge mit Wiedervorlagen verfolgen, Kontingente prüfen und Sitzungen mit Dauer, Gesprächsform, Zielen und Interventionen dokumentieren. Berichte und Abschluss bleiben getrennt.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "none",
     "forms": [
       {
+        "id": "applications",
         "name": "Antrag",
         "fields": [
           "Verfahren",
@@ -1162,6 +1513,7 @@
         ]
       },
       {
+        "id": "decision",
         "name": "Antragsstand",
         "fields": [
           "Antrag",
@@ -1172,6 +1524,7 @@
         ]
       },
       {
+        "id": "quota",
         "name": "Kontingent",
         "fields": [
           "Art der Therapie",
@@ -1183,6 +1536,7 @@
         ]
       },
       {
+        "id": "adjustment",
         "name": "Kontingentänderung",
         "fields": [
           "Kontingent",
@@ -1192,6 +1546,7 @@
         ]
       },
       {
+        "id": "session",
         "name": "Sitzung",
         "fields": [
           "Datum",
@@ -1206,6 +1561,7 @@
         ]
       },
       {
+        "id": "report",
         "name": "Bericht",
         "fields": [
           "Kontingent",
@@ -1215,6 +1571,7 @@
         ]
       },
       {
+        "id": "close",
         "name": "Serienabschluss",
         "fields": [
           "Kontingent",
@@ -1229,13 +1586,27 @@
   },
   "psychotherapy-care": {
     "slug": "therapieplanung",
+    "category": "Therapie",
+    "kind": "Fachmodul",
+    "area": "Psychotherapie",
+    "keywords": "Psychotherapeutisch Anamnese PTV Gutachten",
+    "optional": [
+      "psychotherapy"
+    ],
+    "requirement": "Die Terminzuordnung benötigt Psychotherapie.",
     "name": "Therapieplanung",
     "version": "1.0.0",
     "description": "Psychotherapie · Phasen, Fallkonzept, Bezugspersonen, Konsil, PTV-Arbeitsblätter und Sitzungsplanung mit getrennten Rechten.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "none",
     "forms": [
       {
+        "id": "phase",
         "name": "Therapiephase",
         "fields": [
           "Therapiephase",
@@ -1248,6 +1619,7 @@
         ]
       },
       {
+        "id": "history",
         "name": "Anamnese",
         "fields": [
           "Datum",
@@ -1265,6 +1637,7 @@
         ]
       },
       {
+        "id": "finding",
         "name": "Psychopathologischer Befund",
         "fields": [
           "Datum",
@@ -1276,6 +1649,7 @@
         ]
       },
       {
+        "id": "diagnosis",
         "name": "Diagnose",
         "fields": [
           "ICD-10-GM",
@@ -1287,6 +1661,7 @@
         ]
       },
       {
+        "id": "plan",
         "name": "Behandlungsplan",
         "fields": [
           "Therapieziel",
@@ -1301,6 +1676,7 @@
         ]
       },
       {
+        "id": "analysis",
         "name": "SORKC-Analyse",
         "fields": [
           "Datum",
@@ -1312,6 +1688,7 @@
         ]
       },
       {
+        "id": "risk",
         "name": "Risikoeinschätzung",
         "fields": [
           "Datum",
@@ -1322,6 +1699,7 @@
         ]
       },
       {
+        "id": "crisis",
         "name": "Krisenplan",
         "fields": [
           "Datum",
@@ -1332,6 +1710,7 @@
         ]
       },
       {
+        "id": "person",
         "name": "Bezugsperson",
         "fields": [
           "Name",
@@ -1344,6 +1723,7 @@
         ]
       },
       {
+        "id": "consent",
         "name": "Einwilligung",
         "fields": [
           "Unterlage",
@@ -1356,6 +1736,7 @@
         ]
       },
       {
+        "id": "consult",
         "name": "Konsiliarbericht",
         "fields": [
           "Angefragte Praxis",
@@ -1366,6 +1747,7 @@
         ]
       },
       {
+        "id": "ptv",
         "name": "PTV-Arbeitsblatt",
         "fields": [
           "Vorgang",
@@ -1386,6 +1768,7 @@
         ]
       },
       {
+        "id": "expert",
         "name": "Gutachterbericht",
         "fields": [
           "Fallpseudonym (ohne Klardaten)",
@@ -1400,6 +1783,7 @@
         ]
       },
       {
+        "id": "supervision",
         "name": "Supervision",
         "fields": [
           "Datum",
@@ -1408,6 +1792,7 @@
         ]
       },
       {
+        "id": "drawing",
         "name": "Handschrift und Skizzen",
         "fields": [
           "Titel und Suchbegriff",
@@ -1418,6 +1803,7 @@
         ]
       },
       {
+        "id": "followup",
         "name": "Abschluss und Nachsorge",
         "fields": [
           "Datum",
@@ -1429,6 +1815,7 @@
         ]
       },
       {
+        "id": "absence",
         "name": "Terminausfall",
         "fields": [
           "Datum",
@@ -1440,6 +1827,7 @@
         ]
       },
       {
+        "id": "allocation",
         "name": "Terminzuordnung",
         "fields": [
           "Kalendertermin",
@@ -1450,6 +1838,7 @@
         ]
       },
       {
+        "id": "review",
         "name": "Wiedervorlage abschließen",
         "fields": [
           "Erledigter Vorgang",
@@ -1458,6 +1847,7 @@
         ]
       },
       {
+        "id": "charge",
         "name": "Leistungsvormerkung",
         "fields": [
           "Sitzung",
@@ -1474,13 +1864,29 @@
   },
   "radiology": {
     "slug": "radiologie",
+    "category": "Medizin",
+    "kind": "Fachmodul",
+    "area": "Radiologie",
+    "keywords": "MRT Bildgebung DICOM",
+    "optional": [
+      "billing",
+      "patient-intake",
+      "kim"
+    ],
+    "requirement": "",
     "name": "Radiologie",
     "version": "1.0.0",
     "description": "Überweisung, Geräteplanung, Vorbereitung, MRT-Studienverweis und ärztliche Befundfreigabe in der Testpraxis. Nur synthetische Daten, keine Geräteverbindung oder Bildauswertung.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "none",
     "forms": [
       {
+        "id": "series",
         "name": "MRT-Überweisung",
         "fields": [
           "Körperregion",
@@ -1493,6 +1899,7 @@
         ]
       },
       {
+        "id": "booking",
         "name": "MRT-Termin",
         "fields": [
           "MRT-Auftrag",
@@ -1505,6 +1912,7 @@
         ]
       },
       {
+        "id": "cancel",
         "name": "Terminabsage",
         "fields": [
           "MRT-Auftrag",
@@ -1513,6 +1921,7 @@
         ]
       },
       {
+        "id": "intake",
         "name": "Aufnahme und Vorbereitung",
         "fields": [
           "MRT-Auftrag",
@@ -1525,6 +1934,7 @@
         ]
       },
       {
+        "id": "session",
         "name": "MRT-Durchführung",
         "fields": [
           "MRT-Auftrag",
@@ -1538,6 +1948,7 @@
         ]
       },
       {
+        "id": "report",
         "name": "Befundentwurf",
         "fields": [
           "MRT-Auftrag",
@@ -1550,6 +1961,7 @@
         ]
       },
       {
+        "id": "release",
         "name": "Ärztliche Freigabe",
         "fields": [
           "MRT-Auftrag",
@@ -1562,13 +1974,25 @@
   },
   "remedies": {
     "slug": "heilmittel",
+    "category": "Verordnungen",
+    "kind": "Erweiterung",
+    "area": "Physiotherapie",
+    "keywords": "Heilmittelprüfung Zuzahlung",
+    "optional": [],
+    "requirement": "",
     "name": "Heilmittel",
     "version": "1.3.0",
     "description": "Prüflauf für Physiotherapie mit Zuzahlung, Hausbesuch und Korrektur. Nur Testdaten, kein Kassenversand.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "none",
     "forms": [
       {
+        "id": "review",
         "name": "Heilmittelprüfung",
         "fields": [
           "Prüfstand",
@@ -1593,13 +2017,28 @@
   },
   "speech-therapy": {
     "slug": "logopaedie",
+    "category": "Therapie",
+    "kind": "Fachmodul",
+    "area": "Logopädie",
+    "keywords": "Heilmittel Sprachtherapie Verordnung Serientermine Leistungsnachweis",
+    "optional": [
+      "billing",
+      "patient-intake"
+    ],
+    "requirement": "",
     "name": "Logopädie",
-    "version": "1.0.0",
-    "description": "Behandlungsziele, Übungsplan und Verlauf führen. Auskünfte an Bezugspersonen und die Prüfung eines Berichts getrennt festhalten. Kein Versand.",
+    "version": "1.1.0",
+    "description": "Behandlungsziele, Übungsplan und Verlauf führen. Auskünfte an Bezugspersonen und die Prüfung eines Berichts getrennt festhalten. Kein Versand. Verordnungen, Serientermine und Leistungsnachweise getrennt vom Fachverlauf verwalten.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "none",
     "forms": [
       {
+        "id": "goal",
         "name": "Behandlungsziel",
         "fields": [
           "Ziel der Kommunikation im Alltag",
@@ -1611,6 +2050,7 @@
         ]
       },
       {
+        "id": "plan",
         "name": "Übungsplan",
         "fields": [
           "Name des Übungsplans",
@@ -1622,6 +2062,7 @@
         ]
       },
       {
+        "id": "session",
         "name": "Verlauf",
         "fields": [
           "Schwerpunkt",
@@ -1632,6 +2073,7 @@
         ]
       },
       {
+        "id": "report",
         "name": "Berichtsentwurf",
         "fields": [
           "Betreff",
@@ -1642,6 +2084,7 @@
         ]
       },
       {
+        "id": "request",
         "name": "Auskunftsanfrage",
         "fields": [
           "Anfragende Person oder Stelle",
@@ -1653,6 +2096,7 @@
         ]
       },
       {
+        "id": "review",
         "name": "Freigabeprüfung",
         "fields": [
           "Entscheidung",
@@ -1663,19 +2107,75 @@
           "Zulässiger Umfang oder Grund der Sperre",
           "Freigabe befristet bis"
         ]
+      },
+      {
+        "id": "series",
+        "name": "Verordnung",
+        "fields": [
+          "Bezeichnung der Verordnung",
+          "Verordnung vom",
+          "Verordnete Einheiten",
+          "Heilmittel",
+          "Therapieziel",
+          "Verordnungsnummer",
+          "Verordnende Stelle"
+        ]
+      },
+      {
+        "id": "assignment",
+        "name": "Terminzuordnung",
+        "fields": [
+          "Verordnung",
+          "Verlaufseintrag",
+          "Terminkennung",
+          "Terminversion",
+          "Leistungsnachweis",
+          "Prüfvermerk zum zusätzlichen Kontakt"
+        ]
+      },
+      {
+        "id": "proof",
+        "name": "Leistungsnachweis",
+        "fields": [
+          "Verordnung",
+          "Verlaufseintrag",
+          "Nachweisvermerk"
+        ]
+      },
+      {
+        "id": "close",
+        "name": "Abschluss",
+        "fields": [
+          "Verordnung",
+          "Abschlussart",
+          "Begründung",
+          "Abgeglichene Einheiten"
+        ]
       }
     ],
     "dependencies": []
   },
   "therapy-group": {
     "slug": "gruppentherapie",
+    "category": "Therapie",
+    "kind": "Erweiterung",
+    "area": "Psychotherapie",
+    "keywords": "Gruppenplatz Warteliste",
+    "optional": [],
+    "requirement": "",
     "name": "Gruppentherapie",
     "version": "1.0.0",
     "description": "Psychotherapie · Begrenzte Plätze, Warteliste, Nachrücken und persönliche Dokumentation je Gruppentermin.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "none",
     "forms": [
       {
+        "id": "booking",
         "name": "Anmeldung",
         "fields": [
           "Gruppentermin",
@@ -1684,6 +2184,7 @@
         ]
       },
       {
+        "id": "feedback",
         "name": "Gruppensitzung",
         "fields": [
           "Buchung",
@@ -1699,13 +2200,27 @@
   },
   "therapy-insurance": {
     "slug": "kassenfall-und-ti",
+    "category": "Praxisalltag",
+    "kind": "Erweiterung",
+    "area": "Psychotherapie",
+    "keywords": "Kasse GKV Quartalsprüfung KV Testbetrieb",
+    "optional": [
+      "billing"
+    ],
+    "requirement": "Die Quartalsprüfung benötigt Psychotherapie und Therapieplanung.",
     "name": "Kassenfall und TI",
     "version": "1.0.0",
     "description": "Versicherungsnachweis, Quartalsprüfung und Freigabe einzelner Psychotherapieberichte im TI-Testbetrieb.",
     "author": "OpenHealth",
     "license": "AGPL-3.0-only",
+    "permissions": [
+      "entries:read",
+      "entries:write"
+    ],
+    "treatmentAccess": "none",
     "forms": [
       {
+        "id": "coverage",
         "name": "Versicherungsnachweis",
         "fields": [
           "Geprüft am",
@@ -1719,6 +2234,7 @@
         ]
       },
       {
+        "id": "sharing",
         "name": "Freigabestand für Berichte",
         "fields": [
           "Prüftag",

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Printer, RotateCcw } from 'lucide-react'
+import { Printer } from 'lucide-react'
 import styles from './betrieb.module.css'
 
 const checks = [
@@ -18,11 +18,10 @@ const checks = [
 export function Checklist() {
   const [done, setDone] = useState<boolean[]>(checks.map(() => false))
   return (
-    <section className={styles.checklist} id="checkliste" aria-labelledby="check-title">
-      <div className="eyebrow">OpenHealth · Wechselprobe</div>
-      <h2 id="check-title">Checkliste für Praxis und IT</h2>
-      <p><span className={styles.screenOnly}>Hake die Punkte gemeinsam mit deinem Team ab. Die Auswahl gilt bis zum Verlassen der Seite. </span>
-        Nutzt ausschließlich erfundene Daten. Auch eine vollständige Checkliste ist keine Freigabe für echte Patientendaten.</p>
+    <div className={styles.checklist} id="checkliste">
+      <h2>OpenHealth · Checkliste für Praxis und IT</h2>
+      <p><span className={styles.screenOnly}>Deine Auswahl bleibt bis zum Verlassen der Seite erhalten. </span>
+        Nutzt für die Wechselprobe nur erfundene Daten.</p>
       <ul>
         {checks.map(([owner, text], i) => (
           <li key={text}>
@@ -44,6 +43,6 @@ export function Checklist() {
         </button>
       </div>
       <div className={styles.notes}>Offene Fragen und nächste Schritte</div>
-    </section>
+    </div>
   )
 }

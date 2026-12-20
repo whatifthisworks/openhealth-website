@@ -1,128 +1,99 @@
 import Link from 'next/link'
-import { ArrowDown, ArrowRight, ArrowUpRight, Info, KeyRound, HardDrive, LifeBuoy } from 'lucide-react'
-import { Intro } from '@/components/shared'
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, FileArchive, Handshake, Server } from 'lucide-react'
 import { pageMetadata } from '@/content/social'
 import { docs } from '@/content/documentation'
 import { edition } from '@/content/release'
-import { Calculator } from './costs'
+import { Calculator, SavingsExample } from './costs'
 import { Checklist } from './tools'
 import styles from './betrieb.module.css'
 
 export const metadata = pageMetadata('wechsel-und-betrieb', {
-  title: 'Wechsel und Betrieb',
-  description: 'Berechne den Eigenbetrieb von OpenHealth, vergleiche Preise für Praxissoftware und prüfe die TI-Pauschale. Mit Checkliste für Installation, Datenmigration und Sicherheit.',
+  title: 'Lizenzkosten sparen und unabhängig bleiben',
+  description: 'OpenHealth kostet 0 € an Lizenzgebühren. Vergleiche die Betriebskosten für deine Praxis und erfahre, wie du die IT-Betreuung wechselst und deine Daten mitnimmst.',
 })
-
-const chapters = [
-  ['kosten', 'Kosten'], ['preisvergleich', 'Preisvergleich'], ['ti-pauschale', 'TI-Pauschale'], ['ersparnis', 'Ersparnis'],
-  ['installation', 'Installation'], ['migration', 'Datenmigration'],
-  ['sicherheit', 'Sicherheit'], ['checkliste', 'Checkliste'],
-]
 
 export default function Betrieb() {
   return (
     <div className={styles.page}>
-      <Intro kicker={`Für Praxis und IT · ${edition}`} title="Wechsel und Betrieb" actions={
-        <nav className={styles.chapters} aria-label="Wechsel und Betrieb">
-          {chapters.map(([id, name]) => <a key={id} href={'#' + id}>{name} <ArrowDown size={16} aria-hidden /></a>)}
-        </nav>
-      }>
-        Was kostet ein eigener Server? Welche Daten kommen beim Umstieg mit?
-        Plane mit deinem Team eine Wechselprobe. Nutze in der Alpha ausschließlich erfundene Daten.
-      </Intro>
+      <div className="intro">
+        <div className={'wrap ' + styles.hero}>
+          <div>
+            <div className="eyebrow">Wechsel und Betrieb · {edition}</div>
+            <h1>Lizenzkosten sparen.<br /><span>Ohne Lock-in.</span></h1>
+            <p className="lead">Mit OpenHealth zahlst du <strong>0 € Lizenzgebühren</strong>, auch wenn dein Team wächst.
+              Du wählst deine IT-Betreuung selbst und kannst deine Daten jederzeit mitnehmen.</p>
+            <div className={styles.actions}>
+              <a className="btn btn-blue" href="#kosten">Ersparnis berechnen <ArrowDown size={18} aria-hidden /></a>
+              <a className="text-link" href="#unabhaengig">So bleibst du unabhängig <ArrowDown aria-hidden /></a>
+            </div>
+          </div>
+          <SavingsExample />
+        </div>
+      </div>
       <div className="wrap">
+        <section id="unabhaengig">
+          <h2>Deine Praxis entscheidet</h2>
+          <div className={styles.columns}>
+            <article>
+              <Server aria-hidden />
+              <h3>Ohne Pflichtabo arbeiten</h3>
+              <p>OpenHealth ist <a href="/lizenz.txt">Open Source</a> und läuft auf deinem eigenen Server. Für die Arbeit im Praxisnetz brauchst du kein Cloud-Abo.</p>
+            </article>
+            <article>
+              <Handshake aria-hidden />
+              <h3>IT-Dienstleister wechseln</h3>
+              <p>Du betreust den Server selbst oder beauftragst eine IT-Firma. Bei einem Wechsel kann das neue Team die Installation übernehmen.</p>
+            </article>
+            <article>
+              <FileArchive aria-hidden />
+              <h3>Daten mitnehmen</h3>
+              <p>Das exportierte Archiv lässt sich offline ohne OpenHealth lesen. Welche Daten eine andere Praxissoftware übernehmen kann, prüfst du mit einem Testimport.</p>
+            </article>
+          </div>
+        </section>
+
         <section id="kosten" className={styles.costs}>
-          <div className="eyebrow">01 · Kosten</div>
-          <h2>Was kostet der Eigenbetrieb?</h2>
-          <p>Für OpenHealth zahlst du dank der <a href="/lizenz.txt">AGPL-3.0</a> keine Lizenzgebühr.
-            Wie viel der Betrieb kostet, hängt vor allem davon ab, ob du schon einen Server hast und wer ihn betreut.</p>
-          <noscript><p>Das Beispiel zeigt eine Einzelpraxis mit neuem Server und IT-Service. Aktiviere JavaScript, um Beträge und Praxisart zu ändern.</p></noscript>
+          <h2>Wie viel kann deine Praxis sparen?</h2>
+          <p>Vergleiche Einrichtung und laufenden Betrieb mit zwei Softwaretarifen. Je nach Ausstattung und IT-Service kann OpenHealth auch mehr kosten.</p>
+          <noscript><p>Das Beispiel zeigt eine Einzelpraxis mit eigenem Server über drei Jahre. Aktiviere JavaScript, um die Berechnung anzupassen.</p></noscript>
           <Calculator />
         </section>
 
-        <section id="installation" className={styles.split}>
-          <div>
-            <div className="eyebrow">02 · Installation</div>
-            <h2>Vom ersten Blick zur Testpraxis</h2>
-            <p>Die Kernfunktionen laufen nach der Einrichtung im eigenen Netz. Die Arbeitsplätze greifen im Browser auf den lokalen Server zu.</p>
-            <Link href="/entwickler/#installation" className="text-link">Lokale Demo einrichten <ArrowRight aria-hidden /></Link>
-          </div>
-          <ol>
-            <li>
-              <h3>Ohne Installation ansehen</h3>
-              <p>In der <Link href="/funktionen/#umfang">Lesedemo für vier Fachrichtungen</Link> kannst du Kalender und Akten ansehen. Änderungen lassen sich dort nicht speichern.</p>
-            </li>
-            <li>
-              <h3>Selbst einen Fall bearbeiten</h3>
-              <p>Für die lokale Demo brauchst du den Quellcode, Node.js 24, Docker mit Compose v2, OpenSSL und eine POSIX-Shell.
-                Starte im Projektordner <code>npm run demo</code>. Die vereinfachte Anmeldung ist nur für lokale Tests gedacht.</p>
-            </li>
-            <li>
-              <h3>Den Betrieb getrennt erproben</h3>
-              <p>Richte mit deiner IT eine separate Testumgebung mit HTTPS ein. Keycloak übernimmt die Anmeldung. Praxisdaten und Konten liegen in getrennten PostgreSQL-Datenbanken. Prüft das Zusammenspiel mit zwei Arbeitsplätzen.</p>
-            </li>
-          </ol>
-        </section>
-
-        <section id="migration" className={styles.migration}>
-          <div className="eyebrow">03 · Datenmigration</div>
-          <h2>Was kommt beim Wechsel mit?</h2>
-          <p>Eine lokale Probe mit synthetischen Beispielen für lemniscus zeigt, wo Fehler auffallen können.
-            Die Bestätigung mit Originalformaten und einem Testkonto steht aus. Die Kompatibilität mit Fremdsoftware ist offen.</p>
-          <dl>
-            <div>
-              <dt>Stammdaten</dt>
-              <dd>Im ersten Versuch legte OpenHealth zwei von vier Testakten an und stellte zwei zur Klärung zurück. Beim erneuten Import entstanden keine Dubletten.</dd>
-            </div>
-            <div>
-              <dt>Kalender</dt>
-              <dd>Verlegungen und Absagen ließen sich lokal nachspielen. Nach einem Abbruch erschienen sechs Serientermine jeweils einmal. Änderungen an derselben Buchung in beiden Systemen sind noch offen.</dd>
-            </div>
-            <div>
-              <dt>Verlauf und Dateien</dt>
-              <dd>Die vollständige Übernahme laufender Verordnungen, Behandlungsnachweise und Anhänge steht aus. Plane mit dem bisherigen Anbieter eine Feldliste und einen Testexport mit erfundenen Fällen.</dd>
-            </div>
-            <div>
-              <dt>Export und Rückweg</dt>
-              <dd>Das vollständige Archiv lässt sich mit einem separaten Leser ohne OpenHealth prüfen. Es enthält auch interne Entwürfe und ist unverschlüsselt. Schütze die Datei gesondert. Ob das Zielsystem die Daten einlesen kann, muss ein eigener Test zeigen.</dd>
-            </div>
-          </dl>
-          <h3 id="stichtag" className="mt-8">Eine Privatpraxis zieht um</h3>
-          <p>Robin hat zwölf bewilligte Einheiten, zwei sind verbraucht. Importiert eine offene Testtabelle, ordnet die Spalten zu und prüft die Vorschau. Bleiben zehn Einheiten übrig? Der Verlustbericht zeigt, was ihr von Hand klären müsst.</p>
-          <p>Wiederholt die Probe mit einem Nachtrag zum Stichtag. Prüft den Saldo der Altrechnungen, die offenen Termine und die Originaldokumente. Die Profile für Elefant, psyprax, EPIKUR und RED medical benötigen offene Tabellen. Geschlossene Herstellersicherungen lassen sich damit nicht einlesen.</p>
-          <a className="text-link" href={docs + 'start/migration/'} hrefLang="en">CSV-Beispiel und Nachimport (EN) <ArrowUpRight aria-hidden /></a>
-          <p>Vergleicht vor und nach jedem Test Anzahl, Zuordnung und Inhalt. Stoppt bei Abweichungen, haltet die Lücken fest und erprobt die Rückkehr zum Ausgangsstand.</p>
-          <Link className="text-link" href="/funktionen/#praxiswechsel">So nimmt eine Patientin einzelne Unterlagen mit <ArrowRight aria-hidden /></Link>
-        </section>
-
-        <section id="sicherheit" className={styles.security}>
-          <div className="eyebrow">04 · Sicherheit und Support</div>
-          <h2>Wer kümmert sich im Alltag?</h2>
-          <p>In der lokalen Monatsprobe blieben nach der Wiederherstellung neun Sitzungen, drei Rechnungen und 402,75 Euro offene Forderungen erhalten. Das Team prüfte auch, dass entzogene Rechte gesperrt blieben. Die Probe an einem unabhängigen Standort steht aus.</p>
-          <a className="text-link" href={docs + 'start/operations/'} hrefLang="en">Betriebsprobe wiederholen (EN) <ArrowUpRight aria-hidden /></a>
-          <div className={styles.columns}>
-            <article>
-              <KeyRound aria-hidden />
-              <h3>Zugänge und Rechte</h3>
-              <p>Die Praxisleitung legt fest, was Empfang, Behandlung und Vertretung sehen und ändern dürfen. Testet persönliche Konten mit zweitem Faktor und prüft, ob nach einer Vertretung der Zugriff endet.</p>
-              <p>OpenHealth verschlüsselt ausgewählte Inhalte. Metadaten und heruntergeladene Dokumente brauchen eigenen Schutz.</p>
-            </article>
-            <article>
-              <HardDrive aria-hidden />
-              <h3>Sicherung und Wiederanlauf</h3>
-              <p>Die IT sichert beide Datenbanken und die Konfiguration verschlüsselt. Verwahrt die Schlüssel getrennt und prüft regelmäßig auf einem Ersatzgerät, ob sich die letzte Sitzung und ihre Dokumente wieder öffnen lassen.</p>
-              <a className="text-link" href="https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2023/03_CON_Konzepte_und_Vorgehensweisen/CON_3_Datensicherungskonzept_Edition_2023.pdf?__blob=publicationFile&v=3">BSI zur Datensicherung (PDF) <ArrowUpRight aria-hidden /></a>
-            </article>
-            <article>
-              <LifeBuoy aria-hidden />
-              <h3>Wartung und Hilfe</h3>
-              <p>Vereinbart mit der IT, wer Updates testet, bei Ausfällen erreichbar ist und den alten Stand wiederherstellt. Verbindliche Reaktionszeiten sind im Projekt bisher offen.</p>
+        <section className={styles.guide}>
+          <h2>Den Wechsel testen</h2>
+          <p>OpenHealth ist eine Alpha. Verwende ausschließlich erfundene Daten.</p>
+          <details className={styles.panel}>
+            <summary>Wie starte ich eine Testpraxis? <ChevronDown aria-hidden /></summary>
+            <p id="installation">In der <Link href="/funktionen/#umfang">Lesedemo</Link> kannst du Kalender und Akten direkt im Browser ansehen.
+              Um selbst Fälle zu bearbeiten, richte die <Link href="/entwickler/#installation">lokale Demo</Link> ein.</p>
+            <p>Teste mit deiner IT in einer getrennten Umgebung, ob Anmeldung und Zugriff von zwei Arbeitsplätzen funktionieren.</p>
+          </details>
+          <details className={styles.panel}>
+            <summary>Welche Daten kann ich übernehmen und mitnehmen? <ChevronDown aria-hidden /></summary>
+            <p id="migration">Stammdaten und Termine wurden mit erfundenen Beispielen für lemniscus getestet. Die Bestätigung im Fremdsystem und die vollständige Übernahme von Verordnungen, Verlauf und Anhängen stehen aus.</p>
+            <h3 id="stichtag">Umzug zum Stichtag</h3>
+            <p>Ordne die Spalten einer offenen Testtabelle zu und prüfe die Vorschau. Sind von zwölf bewilligten Sitzungen nach zwei Terminen noch zehn offen?
+              Spiele Änderungen bis zum Stichtag nach und vergleiche Termine, Rechnungen und Dokumente. Kläre Lücken im Verlustbericht.</p>
+            <a className="text-link" href={docs + 'start/migration/'} hrefLang="en">CSV-Beispiel und Nachimport (EN) <ArrowUpRight aria-hidden /></a>
+            <h3>Export und Rückweg</h3>
+            <p>Öffne das ZIP-Archiv mit dem unabhängigen Leser und teste den Import im Zielsystem. Das Archiv ist unverschlüsselt und enthält auch interne Entwürfe. Bewahre es auf einem verschlüsselten Datenträger auf.</p>
+            <Link className="text-link" href="/funktionen/#praxiswechsel">Einzelne Unterlagen mitnehmen <ArrowRight aria-hidden /></Link>
+          </details>
+          <details className={styles.panel}>
+            <summary>Wer kümmert sich um Sicherheit und Support? <ChevronDown aria-hidden /></summary>
+            <p id="sicherheit">Die Praxisleitung legt Zugriffsrechte fest und prüft, ob ehemalige Vertretungen gesperrt sind. Vereinbart mit eurer IT, wer Updates testet und bei Ausfällen hilft.</p>
+            <p>Die IT sichert beide Datenbanken und die Konfiguration verschlüsselt, verwahrt Schlüssel getrennt und testet die Wiederherstellung auf einem Ersatzgerät.</p>
+            <p>Bei der lokalen Monatsprobe blieben neun Sitzungen und drei Rechnungen erhalten. Die unabhängige Prüfung vor Ort steht noch aus.</p>
+            <div className={styles.actions}>
+              <a className="text-link" href={docs + 'start/operations/'} hrefLang="en">Betriebsprobe (EN) <ArrowUpRight aria-hidden /></a>
               <Link className="text-link" href="/roadmap/#v4-0">Übergabe an ein IT-Team <ArrowRight aria-hidden /></Link>
-            </article>
-          </div>
-          <p className={styles.notice}><Info size={20} aria-hidden /> Vor dem Praxiseinsatz stehen die Erprobung vor Ort und unabhängige Prüfungen aus.</p>
+            </div>
+          </details>
+          <details className={styles.panel}>
+            <summary>Checkliste für Praxis und IT <ChevronDown aria-hidden /></summary>
+            <Checklist />
+          </details>
         </section>
-        <Checklist />
       </div>
     </div>
   )

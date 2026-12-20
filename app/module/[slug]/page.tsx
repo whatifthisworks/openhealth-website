@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, CirclePlay } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, CirclePlay, KeyRound } from 'lucide-react'
 import { demoUrl } from '@/content/demo'
 import { docs } from '@/content/documentation'
 import { moduleMetadata } from '@/content/social'
 import ModuleIcon from '../module-icon'
 import { demoLink, modules } from '../modules'
 import { examples } from './examples'
+import Access from './access'
 import Gallery from './gallery'
 import styles from './detail.module.css'
 
@@ -53,6 +54,7 @@ export default async function ModuleDetail({ params }: Props) {
               {forms.length > 0 && <a className={demo ? 'text-link' : 'btn btn-white'} href="#formulare">
                 {forms.length === 1 ? 'Formular' : 'Formulare'} ansehen <ArrowDown size={18} aria-hidden />
               </a>}
+              <a className="text-link" href="#zugriffsrechte"><KeyRound size={18} aria-hidden /> Zugriffsrechte</a>
               {guide && <a className="text-link" href={docs + 'start/' + guide} hrefLang="en">
                 Anleitung (EN) <ArrowUpRight size={18} aria-hidden />
               </a>}
@@ -67,6 +69,7 @@ export default async function ModuleDetail({ params }: Props) {
             <h2>Beispiel aus der Testpraxis</h2>
             <p>{text}</p>
           </section>
+          <Access item={item} />
           {forms.length > 0 && <section className={styles.forms} id="formulare">
             <h2>{forms.length === 1 ? 'Enthaltenes Formular' : 'Enthaltene Formulare'}</h2>
             {forms.map((form, index) => (
@@ -84,6 +87,8 @@ export default async function ModuleDetail({ params }: Props) {
         <aside className={styles.info} aria-labelledby="info">
           <h2 id="info">Modulinfos</h2>
           <dl>
+            <div><dt>Fachbereich</dt><dd>{item.area}</dd></div>
+            <div><dt>Modultyp</dt><dd>{item.kind}</dd></div>
             <div><dt>Version</dt><dd>{item.version}</dd></div>
             <div><dt>Herausgeber</dt><dd>{item.author}</dd></div>
             <div><dt>Lizenz</dt><dd>{item.license}</dd></div>
@@ -96,7 +101,15 @@ export default async function ModuleDetail({ params }: Props) {
                   : dep.id + ' ' + dep.version}</dd>
               </div>
             })}
+            {item.optional.length > 0 && <div>
+              <dt>Optional</dt>
+              <dd>{item.optional.map((id, index) => {
+                const extra = modules.find(m => m.id === id)!
+                return <span key={id}>{index > 0 && ', '}<Link href={'/module/' + extra.slug + '/'}>{extra.name}</Link></span>
+              })}</dd>
+            </div>}
           </dl>
+          {item.requirement && <p>{item.requirement}</p>}
           <h3>Lokal ausprobieren</h3>
           <p>Wähle in OpenHealth unter <strong>Module</strong> den Eintrag „{name}“. Prüfe die Rechte, installiere das Modul und aktiviere es anschließend. Verwende nur erfundene Daten.</p>
           <a className="text-link" href={docs + 'modules/lifecycle/'} hrefLang="en">

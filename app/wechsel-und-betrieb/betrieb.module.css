@@ -1,18 +1,31 @@
 .page :global(.intro) { padding-block: clamp(36px, 4vw, 64px); }
-.chapters, .buttons, .checkActions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
-.chapters { margin-top: 24px; gap: 10px; }
-.chapters a, .buttons button {
+.hero { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); align-items: center; gap: 5%; }
+.hero h1 { font-size: clamp(2.4rem, 4.38vw, 3.7rem); }
+.hero h1 span { color: var(--blue); }
+.hero strong { color: var(--ink); }
+.hero :global(.lead) strong, .example p a { white-space: nowrap; }
+.actions, .buttons, .checkActions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.actions { margin-top: 26px; }
+.actions :global(.text-link) { margin-top: 0; }
+.example { background: white; border: 1px solid var(--rule); border-radius: 22px; padding: clamp(22px, 2.4vw, 34px); box-shadow: 0 12px 40px #19396814; }
+.example figcaption { font-size: clamp(1.2rem, 1.65vw, 1.45rem); font-weight: 680; letter-spacing: -.035em; line-height: 1.25; text-wrap: balance; }
+.example p { margin-top: 8px; line-height: 1.5; font-size: .94rem; }
+.example p:last-child { padding-top: 16px; margin-top: 22px; border-top: 1px solid var(--rule); font-size: .88rem; }
+.amount { margin-block: 18px 6px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; font-size: .94rem; }
+.amount a:hover { color: var(--blue); text-decoration: underline; }
+.amount strong { font-size: 1.4rem; color: #087354; letter-spacing: -.035em; }
+.track { height: 9px; border-radius: 6px; background: #e7f2ef; }
+.track div { height: 100%; background: #129674; border-radius: inherit; }
+.buttons button {
   display: inline-flex; gap: 8px; align-items: center; justify-content: center;
-  font-size: .92rem; font-weight: 580; letter-spacing: -.015em;
+  font-size: .92rem; font-weight: 580; letter-spacing: -.015em; color: #1756d5;
 }
-.chapters a { padding: 11px 15px; border-radius: 10px; background: white; border: 1px solid var(--rule); }
-.chapters a svg, .chapters a:hover, .buttons button { color: #1756d5; }
 .page section { padding-block: clamp(42px, 5vw, 76px); }
 .page section + section { border-top: 1px solid var(--rule); }
 .page h2 { font-size: clamp(1.85rem, 3.2vw, 2.55rem); }
 .page section p { margin-top: 14px; max-width: 77ch; }
 .page p a, .buttons button:hover { color: #1756d5; text-decoration: underline; text-underline-offset: 3px; }
-.page section :global(.text-link) { margin-top: 18px; }
+.panel > :global(.text-link) { margin-top: 16px; }
 .page h3 { font-size: 1.18rem; letter-spacing: -.024em; }
 
 .size { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 22px; }
@@ -58,8 +71,17 @@
 .total p { font-size: .91rem; line-height: 1.55; }
 .page .total .breakdown { margin: -10px 0 16px; }
 
-.comparison { margin-top: clamp(40px, 4vw, 64px); padding-top: 36px; border-top: 1px solid var(--rule); scroll-margin-top: 20px; }
-.comparison h3 { font-size: clamp(1.55rem, 2.5vw, 2rem); letter-spacing: -.04em; }
+.comparison { margin-bottom: 26px; }
+.page [id] { scroll-margin-top: 22px; }
+.panel { border-bottom: 1px solid var(--rule); }
+.panel:first-of-type { margin-top: 22px; border-top: 1px solid var(--rule); }
+.panel[open] { padding-bottom: 24px; }
+.panel > summary { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding-block: 18px; list-style: none; font-size: 1.08rem; font-weight: 610; letter-spacing: -.02em; }
+.panel > summary::-webkit-details-marker { display: none; }
+.panel > summary svg, .panel > summary:hover { color: #1756d5; }
+.panel[open] > summary svg { transform: rotate(180deg); }
+.guide h3 { margin-top: 25px; }
+.page .panel > summary + p { margin-top: 0; }
 .prices { width: 100%; margin-top: 24px; font-variant-numeric: tabular-nums; }
 .prices tr { border-bottom: 1px solid var(--rule); }
 .prices th, .prices td { text-align: right; padding: 18px 16px; font-weight: 560; }
@@ -72,14 +94,13 @@
 .prices a:hover { text-decoration: underline; }
 .prices td { overflow-wrap: anywhere; }
 .prices td span { display: none; }
-.funding { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; column-gap: 6%; margin-top: 44px; scroll-margin-top: 32px; }
+.funding { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; column-gap: 6%; margin-top: 22px; }
 .funding > h3, .funding > p { grid-column: 1/-1; }
 .funding h4 { font-size: 1.15rem; font-weight: 680; letter-spacing: -.02em; }
 .funding strong { color: var(--ink); font-weight: 650; }
 .funding label { display: block; margin-block: 18px; font-size: .9rem; font-weight: 590; }
 .funding select { display: block; margin-top: 6px; width: 100%; padding: 10px; background: white; border-radius: 10px; border: 1px solid #becce0; font-size: 1rem; font-weight: 460; }
 .funding dl div:last-child { color: #1756d5; font-weight: 660; padding-bottom: 0; }
-.adjust { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .9rem; }
 .calculation { display: flex; flex-wrap: wrap; column-gap: 5%; row-gap: 10px; margin-top: 22px; font-variant-numeric: tabular-nums; }
 .calculation dt { color: var(--body); font-size: .91rem; }
 .calculation dd { font-weight: 640; font-size: 1.15rem; }
@@ -90,33 +111,20 @@
 .savings td small { display: block; font-size: .87rem; font-weight: 450; color: var(--body); margin-top: 3px; }
 .saving { color: #087354; }
 
-.split { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 8%; }
-.split ol { counter-reset: item; }
-.split li { position: relative; padding-left: 52px; }
-.split li + li { margin-top: 26px; }
-.split li::before {
-  counter-increment: item; content: counter(item);
-  position: absolute; left: 0; top: -4px; display: grid; place-items: center;
-  width: 34px; height: 34px; border-radius: 50%; background: var(--pale); color: #1756d5; font-weight: 630;
-}
-.page li p, .page article p { margin-top: 8px; }
-.migration dl, .checklist ul { margin-block: 28px; border-bottom: 1px solid var(--rule); }
-.migration dl > div, .checklist label { display: grid; align-items: baseline; gap: 10px 24px; border-top: 1px solid var(--rule); padding-block: 20px; line-height: 1.6; }
-.migration dl > div { grid-template-columns: 24% 1fr; }
-.migration dt, .checklist strong { font-weight: 630; letter-spacing: -.012em; }
-.migration dd, .checklist li span { color: var(--body); }
+.page article p { margin-top: 8px; }
+.checklist h2 { display: none; }
+.checklist ul { margin-block: 28px; border-bottom: 1px solid var(--rule); }
+.checklist strong { font-weight: 630; letter-spacing: -.012em; }
+.checklist li span { color: var(--body); }
 .columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4%; margin-top: 34px; }
 .columns article > svg { color: var(--blue); width: 28px; height: 28px; margin-bottom: 16px; }
-.columns a { font-size: .92rem; }
-.page .notice { margin-top: 30px; max-width: none; display: flex; align-items: baseline; gap: 12px; padding: 18px 22px; background: var(--pale); border-radius: 14px; }
-.notice svg { align-self: flex-start; margin-top: 4px; color: var(--blue); }
-.checklist label { grid-template-columns: auto 21% 1fr; cursor: pointer; padding: 14px 6px; }
+.checklist label { display: grid; align-items: baseline; gap: 10px 24px; border-top: 1px solid var(--rule); line-height: 1.6; grid-template-columns: auto 21% 1fr; cursor: pointer; padding: 14px 6px; }
 .checklist label:hover { background: #f6f9fe; }
 .checklist input { width: 19px; height: 19px; align-self: center; accent-color: var(--blue); }
 .checkActions { justify-content: space-between; font-weight: 580; }
 .notes { display: none; }
 @media (max-width: 960px) {
-  .calculator, .columns, .split, .funding { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .hero, .calculator, .columns, .funding { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .funding > p { margin: 0; }
   .columns article > svg { margin-bottom: 10px; }
 }
@@ -135,9 +143,9 @@
   .size { gap: 12px; }
   .count { flex: 1 1 130px; }
   .count > div { grid-template-columns: 40px minmax(0, 1fr) 40px; }
-  .chapters { gap: 7px; }
-  .chapters a { font-size: .86rem; padding: 10px; gap: 5px; }
-  .fields, .migration dl > div { grid-template-columns: 1fr; }
+  .hero h1 { font-size: clamp(1.8rem, 8.8vw, 2.85rem); }
+  .actions { gap: 18px; }
+  .fields { grid-template-columns: 1fr; }
   .checklist label { grid-template-columns: auto 1fr; gap: 4px 12px; }
   .checklist li span { grid-column: 2; }
   .buttons button { flex: 1 1 100%; }
@@ -147,17 +155,18 @@
   .calculation dd { font-size: .96rem; }
   .total { padding: 20px; }
   .funding { margin-top: 32px; gap: 16px; }
-  .split li { padding-left: 44px; }
 }
 @media (scripting: none) {
-  .fields, .buttons, .size, .page .calculator .hint, .funding label, .checkActions { display: none; }
+  .fields, .buttons, .size, .page .calculator .hint, .funding label, .logins, .checkActions { display: none; }
 }
 @media print {
   :global(body):has(.checklist) > :not(main), .page > :global(.intro),
-  .page section:not(.checklist), .checkActions, .screenOnly { display: none; }
+  .page section:not(.guide), .guide > :not(:has(.checklist)), .guide summary, .checkActions, .screenOnly { display: none; }
+  .page .guide, .guide .panel { padding: 0; border: 0; }
+  .guide .panel::details-content { content-visibility: visible; }
   .page :global(.wrap) { width: 100%; }
   .page .checklist { padding: 14mm 13mm; border: 0; font: 11pt Arial, sans-serif; }
-  .page .checklist h2 { font-size: 23pt; }
+  .page .checklist h2 { display: block; font-size: 20pt; }
   .checklist li { break-inside: avoid; }
   .checklist label { grid-template-columns: auto 24% 1fr; padding: 8px 0; gap: 12px; }
   .checklist li span { grid-column: auto; }
