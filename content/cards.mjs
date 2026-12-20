@@ -5,7 +5,7 @@ export function moduleCard(name) {
 
 export const cards = {
   openhealth: {
-    headline: ['Offene Praxissoftware.', 'Gemeinsam entwickelt.'],
+    headline: ['Praxissoftware ohne Lock-in.', '0 € Lizenzgebühren.'],
     scene: 'Der OpenHealth-Kalender vor einer Alpenlandschaft.',
   },
   rundgang: {

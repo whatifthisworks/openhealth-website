@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, CodeXml, GitPullRequest, Monitor, Puzzle, Server } from 'lucide-react'
+import { ArrowRight, Calculator, CodeXml, FileArchive, Handshake, Monitor, PiggyBank } from 'lucide-react'
 import Preview from '@/components/preview'
 import HeroLandscape from '@/components/hero-landscape'
 import { Invitation } from '@/components/shared'
@@ -9,8 +9,8 @@ import { edition } from '@/content/release'
 import { pageMetadata } from '@/content/social'
 
 export const metadata = pageMetadata('openhealth', {
-  title: 'OpenHealth – Offene Praxissoftware',
-  description: 'OpenHealth ist ein Open-Source-Experiment für lokal betriebene Praxissoftware. Erkunde den Praxisalltag mit Testdaten und entwickle das Projekt mit.',
+  title: 'OpenHealth – Praxissoftware ohne Lizenzgebühren und Lock-in',
+  description: 'Mit OpenHealth sparst du Lizenzgebühren, wählst deine IT-Betreuung frei und kannst deine Daten mitnehmen. Berechne die Kosten für deine Praxis und teste die Open-Source-Software mit erfundenen Daten.',
 })
 
 export default function Home() {
@@ -19,30 +19,33 @@ export default function Home() {
       <section className="hero">
         <div className="hero-copy">
           <HeroLandscape />
-          <h1>Offene Praxissoftware.<br /><span>Gemeinsam entwickelt.</span></h1>
-          <p>OpenHealth verbindet Terminplanung, Patientenakten und Dokumentation. Lokal betrieben und von der Community gestaltet.</p>
+          <h1>Praxissoftware ohne Lock-in.<br /><span>0 € Lizenzgebühren.</span></h1>
+          <p>Mit OpenHealth verwaltest du Termine und Akten im eigenen Praxisnetz. Du wählst deine IT-Betreuung selbst und kannst deine Daten mitnehmen.</p>
           <div className="actions">
             <DemoPicker url={demoUrl} primary />
-            <Link href="/entwickler/" className="btn btn-white"><CodeXml size={21} /> Für Entwickler</Link>
+            <Link href="/wechsel-und-betrieb/#kosten" className="btn btn-white"><Calculator size={21} aria-hidden /> Ersparnis berechnen</Link>
           </div>
         </div>
         <Preview />
       </section>
       <section className="wrap principles">
         <div>
-          <Server />
-          <h3>Lokal betreiben</h3>
-          <p>Die Kernfunktionen laufen nach der Installation im eigenen Praxisnetz, auch ohne Internetverbindung.</p>
+          <PiggyBank aria-hidden />
+          <h3>Lizenzkosten sparen</h3>
+          <p>Auch für neue Teammitglieder und weitere Arbeitsplätze fallen keine Lizenzgebühren an. Wie viel du insgesamt sparst, hängt von Einrichtung, Server und Wartung ab.</p>
+          <Link href="/wechsel-und-betrieb/" className="text-link">Rechenbeispiel ansehen <ArrowRight aria-hidden /></Link>
         </div>
         <div>
-          <Puzzle />
-          <h3>Fachlich erweitern</h3>
-          <p>Ein gemeinsamer Kalender, unterschiedliche Formulare. Wähle die <Link href="/module/" className="text-link">Module</Link> aus, die du mit deinem Team erproben möchtest.</p>
+          <Handshake aria-hidden />
+          <h3>IT-Dienstleister frei wählen</h3>
+          <p>OpenHealth ist Open Source und läuft auf deinem eigenen Server. Wechselst du die IT-Firma, kann das neue Team die bestehende Installation übernehmen.</p>
+          <Link href="/wechsel-und-betrieb/#unabhaengig" className="text-link">Mehr zum Eigenbetrieb <ArrowRight aria-hidden /></Link>
         </div>
         <div>
-          <GitPullRequest />
-          <h3>Offen entwickeln</h3>
-          <p>Der Code steht unter der AGPL-3.0. Praxisteams und Entwickler können gemeinsam Abläufe prüfen und verbessern.</p>
+          <FileArchive aria-hidden />
+          <h3>Daten mitnehmen</h3>
+          <p>Dein exportiertes Archiv bleibt auch ohne OpenHealth offline lesbar. Ein Testimport zeigt, welche Inhalte eine andere Praxissoftware übernehmen kann.</p>
+          <a href="/wechsel-und-betrieb/#migration" className="text-link">Datenwechsel testen <ArrowRight aria-hidden /></a>
         </div>
       </section>
       <section className="paths">
