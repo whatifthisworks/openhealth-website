@@ -44,7 +44,7 @@ h3 { font-weight: 670; font-size: 1.35rem; letter-spacing: -.035em; line-height:
 .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; gap: 10px; align-items: center; font-size: 1.52rem; letter-spacing: -.06em; font-weight: 735; }
 .brand img { width: 35px; }
-.navigation { display: flex; align-items: center; gap: clamp(18px,2vw,28px); }
+.navigation { display: flex; align-items: center; gap: clamp(16px,1.45vw,22px); }
 .navigation a { padding-block: 10px; font-size: .94rem; font-weight: 525; color: #23344c; letter-spacing: -.018em; transition: color .18s; }
 .navigation a[aria-current],.navigation a:hover,.github-link:hover,footer nav a:hover,.foot-note a:hover { color: var(--blue); }
 .header-actions { display: flex; align-items: center; gap: 20px; }
@@ -123,12 +123,12 @@ body:has(.viewer[open]) { overflow: hidden; }
 footer { padding: 49px 0 34px; }
 footer nav { font-size: .9rem; font-weight: 540; }
 .foot-note { border-top: 1px solid var(--rule); padding-top: 24px; margin-top: 36px; font-size: .83rem; color: var(--body); }
-@media (max-width: 1280px) {
+@media (max-width: 1320px) {
   .header-actions { gap: 8px; }
   .github-link span { display: none; }
   .navigation { gap: 18px; }
 }
-@media (max-width: 1160px) {
+@media (max-width: 1190px) {
   .navigation { gap: 14px; }
   .navigation a { font-size: .87rem; }
   .brand { font-size: 1.36rem; }
@@ -138,7 +138,7 @@ footer nav { font-size: .9rem; font-weight: 540; }
   .wrap { width: 92%; }
   .preview { width: 86%; }
 }
-@media (max-width: 1040px) {
+@media (max-width: 1100px) {
   .header-inner { min-height: 68px; }
   .navigation { display: none; position: absolute; top: 100%; inset-inline: 0; background: white; border-block: 1px solid var(--rule); padding: 12px 4%; box-shadow: 0 16px 20px #24364e15; }
   .navigation.visible-menu { display: grid; gap: 0; }

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-20",
+  "topic": "Technik",
+  "title": "Sieben Schnittstellen zum Ausprobieren",
+  "summary": "Ein kleines JavaScript-Beispiel genügt, um eine Prüfregel von OpenHealth zu testen. Wir ändern eine einzige Zahl und sehen, wann die Prüfung anschlägt.",
+  "alt": "Die Beispielprüfung von @openhealth/heilmittel ergibt bei sechs Einheiten keine Meldung und bei sieben die Regel P3-11.",
+  "body": [
+    "Wer einen Laborbefund einlesen oder eine Verordnung prüfen möchte, kann jetzt einzelne Teile von OpenHealth in einem eigenen JavaScript- oder TypeScript-Projekt ausprobieren. Jedes der sieben Pakete bringt einen erfundenen Datensatz, eine Anleitung und Tests mit. Der Praxisserver kann dabei ausbleiben.",
+    "## Eine Zahl ändern",
+    "Im Beispiel von `@openhealth/heilmittel` erlaubt der erfundene Katalog für das Testmittel sechs Einheiten. Installiere das Paket wie in der [Anleitung](https://github.com/whatifthisworks/openhealth/tree/main/packages/heilmittel) beschrieben. Speichere den folgenden Code als `probe.mjs` und starte ihn mit `node probe.mjs`.",
+    "```js\nimport { checkOrder } from '@openhealth/heilmittel'\nimport sample from '@openhealth/heilmittel/example.json' with { type: 'json' }\n\nconst { order, catalog, state } = sample\nfor (const qty of [6, 7]) {\n  const primary = [{ ...order.primary[0], qty }]\n  const result = checkOrder({ ...order, primary }, catalog, state)\n  console.log(qty, result.blocked, result.messages.map(m => m.rule))\n}\n```",
+    "Bei sechs Einheiten bleibt die Liste der Meldungen leer. Bei sieben wechselt `blocked` auf `true`. Die Regel `P3-11` zeigt, woran es liegt. Die Schleife erstellt für jeden Durchlauf eine Kopie. So bleibt der ursprüngliche Testfall für den nächsten Versuch erhalten.",
+    "## Welches Paket passt zu welchem Versuch?",
+    "Für Messwerte eines Geräts gibt es GDT, für Laborergebnisse LDT. BMP liest einen Eintrag aus einem Medikationsplan, KVDT einen Ausschnitt aus Abrechnungsdaten. FHIR verarbeitet ein Beispiel mit Person und Messwert. DICOM liest die Angaben zu einer Untersuchung aus einer JSON-Datei.",
+    "Die Pakete decken jeweils einen Ausschnitt ab. Die Grenze von sechs im Beispiel stammt aus dem Testkatalog. Sie ist keine allgemeine Vorgabe für Verordnungen. Nutze ausschließlich erfundene Daten.",
+    "In der [Paketübersicht](https://docs.openhealth.whatifthis.works/interfaces/) findest du die Downloads. Die [Tests zu den sieben Paketen](https://github.com/whatifthisworks/openhealth/tree/main/packages) zeigen auch, welche Fehlerfälle sich nachstellen lassen."
+  ]
+}

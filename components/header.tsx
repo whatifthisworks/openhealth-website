@@ -30,7 +30,7 @@ export default function Header({ githubUrl }: { githubUrl: string }) {
         <nav id="hauptmenue" className={open ? 'navigation visible-menu' : 'navigation'} aria-label="Hauptnavigation">
           {pages.map(([href, label]) => (
             <Link href={href} key={href} onClick={close}
-              aria-current={path === href || path + '/' === href ? 'page' : undefined}>
+              aria-current={path === href || path + '/' === href ? 'page' : path.startsWith(href) ? 'location' : undefined}>
               {label}
             </Link>
           ))}

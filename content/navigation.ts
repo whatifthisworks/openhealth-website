@@ -6,4 +6,5 @@ export const pages = [
   ['/entwickler/', 'Entwickler'],
   ['/roadmap/', 'Roadmap'],
   ['/projekt/', 'Projekt'],
+  ['/blog/', 'Blog'],
 ] as const
