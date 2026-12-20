@@ -1,0 +1,79 @@
+name: Sync OpenHealth content
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: sync-openhealth
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: whatifthisworks/openhealth
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/website
+            docs
+            modules
+            shared
+            developer-docs/content/docs/start
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+      - run: |
+          node scripts/website/export.mjs
+          cp developer-docs/content/docs/start/offline.mdx output/website/
+          git rev-parse HEAD > output/website/revision
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: website-data
+          path: output/website/
+          retention-days: 1
+
+  sync:
+    needs: export
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: website-data
+          path: ${{ runner.temp }}/website-data
+      - id: data
+        run: |
+          source_dir="$RUNNER_TEMP/website-data"
+          cp "$source_dir/roadmap.json" content/
+          if test -f "$source_dir/modules.json"; then
+            cp "$source_dir/modules.json" content/
+          fi
+          cp "$source_dir/offline.mdx" scripts/fixtures/
+          if ! git diff --quiet; then echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
+      - if: steps.data.outputs.changed
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+      - if: steps.data.outputs.changed
+        run: |
+          npm ci
+          npm run verify
+      - if: steps.data.outputs.changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- content/roadmap.json content/modules.json scripts/fixtures/offline.mdx
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Sync public data from OpenHealth $(cat "$RUNNER_TEMP/website-data/revision")"
+          gh auth setup-git
+          git push origin HEAD:main

@@ -1,0 +1,53 @@
+# Only the Next.js website can access the survey data.
+services:
+  website:
+    build:
+      context: .
+      target: website
+    restart: unless-stopped
+    networks: [site]
+    environment:
+      OPENHEALTH_SITE_URL: https://openhealth.whatifthis.works
+      OPENHEALTH_SURVEY_DIR: /var/lib/openhealth-survey
+      OPENHEALTH_SURVEY_ADMIN_PASSWORD: ${OPENHEALTH_SURVEY_ADMIN_PASSWORD:-}
+    volumes:
+      - survey-data:/var/lib/openhealth-survey
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/umfrage/').then(r => process.exit(r.ok ? 0 : 1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  gateway:
+    build:
+      context: .
+      target: gateway
+    depends_on:
+      website:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [dokploy-network, site]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=dokploy-network
+      - traefik.http.services.openhealth-site.loadbalancer.server.port=8080
+      - traefik.http.routers.openhealth-site.rule=Host(`openhealth.whatifthis.works`)
+      - traefik.http.routers.openhealth-site.entrypoints=websecure
+      - traefik.http.routers.openhealth-site.tls.certresolver=letsencrypt
+      - traefik.http.routers.openhealth-site.service=openhealth-site
+      - traefik.http.routers.openhealth-site-http.rule=Host(`openhealth.whatifthis.works`)
+      - traefik.http.routers.openhealth-site-http.entrypoints=web
+      - traefik.http.routers.openhealth-site-http.middlewares=openhealth-site-redirect
+      - traefik.http.routers.openhealth-site-http.service=openhealth-site
+      - traefik.http.middlewares.openhealth-site-redirect.redirectscheme.scheme=https
+      - traefik.http.middlewares.openhealth-site-redirect.redirectscheme.permanent=true
+
+volumes:
+  survey-data:
+    external: true
+    name: ${OPENHEALTH_SURVEY_VOLUME:?Set the exact existing survey volume name}
+
+networks:
+  site:
+    internal: true
+  dokploy-network:
+    external: true

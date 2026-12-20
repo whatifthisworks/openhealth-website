@@ -192,7 +192,7 @@ test('Website · Next.js, Funktionen, Laborstufen, Versionssuche und Direktlinks
   assert.match(await page.locator('#api pre').innerText(), /GET \/api\/v1\/patients[\s\S]+GET \/api\/v1\/appointments/)
   assert.match(await page.locator('#gruppenangebot pre').innerText(), /node sdk\.cjs probe beispiele\/gruppenangebot/)
   const guide = docs + 'start/offline/'
-  const instructions = readFileSync('../developer-docs/content/docs/start/offline.mdx', 'utf8')
+  const instructions = readFileSync('scripts/fixtures/offline.mdx', 'utf8')
   assert.ok(englishTargets.includes(guide))
   for (const [id, fragment] of Object.entries({
     'praxiswechsel': 'document-handover',
