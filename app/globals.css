@@ -117,10 +117,8 @@ body:has(.viewer[open]) { overflow: hidden; }
 .viewer-inner img { width: auto; max-width: 94vw; max-height: 76dvh; margin-inline: auto; }
 .viewer-inner .zoomed img { width: max(940px,130vw); max-width: none; max-height: none; }
 .principles { display: grid; grid-template-columns: repeat(3,1fr); gap: 5%; margin-block: 88px 104px; padding-top: 68px; border-top: 1px solid var(--rule); }
-.principles > div { display: flex; flex-direction: column; align-items: flex-start; }
-.principles > div > svg,.paths article>svg { color: var(--blue); width: 30px; height: 30px; }
+.principles svg,.paths article>svg { color: var(--blue); width: 30px; height: 30px; }
 .principles h3 { margin: 22px 0 10px; }
-.principles p { margin-bottom: 18px; }
 .eyebrow { color: #1e5dd8; font-weight: 630; font-size: .93rem; margin-bottom: 14px; }
 .paths { background: #f4f8fe; padding: 86px 0; }
 .paths .grid { margin-top: 36px; }
@@ -201,7 +199,7 @@ footer nav { font-size: .9rem; font-weight: 540; }
   .join { min-height: 36px; font-size: .8rem; padding-inline: 12px; border-radius: 9px; gap: 6px; }
   .join svg { width: 15px; }
   .hero-copy { padding: 44px 10px 0; }
-  .hero h1 { font-size: 6.8vw; line-height: 1.1; margin: 19px 0 17px; }
+  .hero h1 { font-size: 8.15vw; line-height: 1.1; margin: 19px 0 17px; }
   .hero-copy p { font-size: 1rem; max-width: 91%; line-height: 1.5; }
   .hero .actions { margin-top: 24px; gap: 10px; }
   .hero .btn { font-size: .875rem; min-height: 47px; padding-inline: 14px; gap: 7px; border-radius: 10px; }
@@ -234,7 +232,6 @@ footer nav { font-size: .9rem; font-weight: 540; }
   .hero-copy p { font-size: .95rem; }
 }
 @media (max-width: 360px) {
-  .hero .btn-white svg { display: none; }
   .header-actions { gap: 2px; }
   .github-link { min-width: 36px; }
   .menu-toggle { width: 36px; }
