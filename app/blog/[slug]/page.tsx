@@ -38,7 +38,7 @@ export default async function Article(props: Props) {
         {post.video ? (
           <>
             <video controls playsInline preload="metadata" width="1280" height="720"
-              poster={post.cover} aria-describedby="video-info" src={'/blog/' + post.slug + '.mp4'}>
+              poster={post.videoPoster ?? post.cover} aria-describedby="video-info" src={'/blog/' + post.slug + '.mp4'}>
               <track kind="captions" label="Deutsch" srcLang="de" src={'/blog/' + post.slug + '.vtt'} />
             </video>
             <figcaption id="video-info">{post.video} <a href={'/blog/' + post.slug + '.mp4'}>MP4 öffnen</a></figcaption>

@@ -9,6 +9,7 @@ const postSchema = z.strictObject({
   summary: z.string().trim().min(1),
   alt: z.string().trim().min(1),
   video: z.string().trim().min(1).optional(),
+  videoPoster: z.string().regex(/^\/blog\/[a-z0-9-]+\.poster\.jpg$/).optional(),
   body: z.array(z.string().trim().min(1)).min(1),
 })
 

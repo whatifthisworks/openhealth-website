@@ -1,18 +1,21 @@
 {
   "date": "2026-12-20",
   "topic": "Praxisalltag",
-  "title": "Sechs Termine, eine Absage. Was zählt am Ende?",
-  "summary": "Maja kann am zweiten Montag nicht. Im Video zeigen wir, wie der Empfang einen Ersatztermin findet und warum am Ende genau sechs Leistungen in der Liste stehen.",
-  "alt": "Eine Mitarbeiterin am Empfang und eine Besucherin besprechen einen Ersatztermin am Tischkalender.",
-  "video": "32 Sekunden ohne Ton · Der Praxisrundgang zeigt eine erfundene Terminserie von der Planung bis zum Abschluss.",
+  "title": "Einen Ersatztermin in der Serie buchen",
+  "summary": "Eine Patientin sagt für Montag ab und kann am Dienstag kommen. Wer jetzt nur das Datum ändert, findet den Montag später in der Terminliste nicht mehr.",
+  "alt": "Der 21. Dezember ist durchgestrichen. Unter dem 22. Dezember steht der gelb markierte Verweis „Ersatz für 21.12.2026“.",
+  "video": "33 Sekunden · Bildschirmaufnahme mit Testdaten, ohne Ton. Ab 0:11 ist der Link „Ersatztermin“ zu sehen.",
+  "videoPoster": "/blog/absage-in-der-terminserie.poster.jpg",
   "body": [
-    "Montags um neun passt es eigentlich immer. Deshalb plant Lena am Empfang für Maja gleich sechs Montage bei Lukas in Raum 1. Noch bevor sie die Serie speichert, sieht sie alle sechs Daten. Ist der Raum an einem der Tage schon belegt, hält OpenHealth die ganze Buchung an. So fällt kein einzelner Montag unbemerkt aus der Reihe.",
-    "## Dienstag übernimmt Julia",
-    "Nach der ersten Sitzung sagt Maja den zweiten Montag ab. Am Dienstag um neun hat Julia in Raum 2 noch Platz. Lena legt den Ersatztermin direkt bei der Absage an. Wer später in die Serie schaut, kann deshalb nachvollziehen, warum Julia einen Termin übernommen hat.",
-    "[![Im Dialog „Ersatztermin planen“ stehen Dienstag, 14. Januar, 9 Uhr, Julia Ost und Raum 2.](/screens/ersatz.png)](/screens/ersatz.png)",
-    "Für den Blick in die Akte braucht Julia eine eigene, zeitlich begrenzte Freigabe. Die Vertretung im Kalender allein reicht dafür nicht.",
-    "## Warum die Liste bei sechs endet",
-    "Die Absage bleibt in der Historie stehen. In der Leistungsliste zählt eine Sitzung erst mit ihrem Nachweis. Fünf Montage bei Lukas und ein Dienstag bei Julia ergeben so sechs bestätigte Einheiten. Auch Julias Nachtrag ist beim Abschluss noch sichtbar.",
-    "Du kannst den Fall im [Praxisrundgang ab der Terminplanung](/rundgang/#planung) Schritt für Schritt durchgehen. Öffne beim Ersatztermin die vergrößerte Ansicht. Woran würdest du bei einer Übergabe erkennen, welcher Termin ausgefallen ist?"
+    "Für den [Praxistest](https://github.com/whatifthisworks/openhealth/blob/70d96b43650e812191c6b4ebc5bb93fddaf13b93/scripts/physio-browser.mjs#L141-L176) haben wir sechs Termine gebucht, immer montags um neun. Beim zweiten haben wir unter **Bearbeiten** das Datum vom 21. auf den 22. Dezember geändert. In der Liste stand der Dienstag jetzt zwischen zwei Montagen. Dass er einen ausgefallenen Termin ersetzt, war dort nicht zu erkennen.",
+    "Also noch einmal zurück zum 21. Dezember. Diesmal haben wir den Termin abgesagt. Erst dann erschien unter dem durchgestrichenen Datum der Link **Ersatztermin**.",
+    "## So bleibt die Absage sichtbar",
+    "Klicke beim ausgefallenen Termin auf **Bearbeiten** und unten links auf **Termin absagen**. Gib den Grund ein und wähle **Absage bestätigen**.",
+    "Öffne anschließend **Ersatztermin**. Im Formular steht zunächst wieder der Montag. Mit **Alt + →** springst du auf Dienstag, den 22. Dezember. Die Uhrzeit von 9:00 bis 9:30 Uhr bleibt erhalten.",
+    "Am Dienstag übernimmt Julia Ost. Wähle sie unter **Behandlung durch** aus, trage Raum 2 ein und klicke auf **Ersatztermin anlegen**.",
+    "## Was „Termine (7)“ bedeutet",
+    "OpenHealth zählt die Absage mit. Klappst du sie auf, siehst du den Grund und gleich darunter **„Ersatz am 22.12.2026“**. Wer vom Dienstag aus sucht, findet unter „Julia Ost · Raum 2“ den Verweis zurück auf den Montag.",
+    "[![Die aufgeklappte Absage vom Montag verweist auf den 22. Dezember. Unter dem Dienstag steht „Ersatz für 21.12.2026“.](/blog/absage-und-ersatz.png)](/blog/absage-und-ersatz.png)",
+    "Von den sieben Einträgen ist einer durchgestrichen. Es bleiben sechs Termine. Der nächste ist wie vereinbart am Montag, dem 28. Dezember, um neun bei Lukas Nord in Raum 1."
   ]
 }

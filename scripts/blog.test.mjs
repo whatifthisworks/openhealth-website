@@ -25,6 +25,9 @@ for (const post of posts) {
       assert.ok(statSync('public' + path).size > 0)
     }
     if (!post.video) return
+    const poster = post.videoPoster ?? post.cover
+    assert.ok(page.includes('poster="' + poster + '"'))
+    assert.ok(statSync('public' + poster).size > 0)
     const base = '/blog/' + post.slug
     assert.ok(page.includes('src="' + base + '.mp4"'))
     assert.ok(page.includes('src="' + base + '.vtt"'))
