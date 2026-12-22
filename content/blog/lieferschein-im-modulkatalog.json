@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-22",
+  "topic": "Praxisalltag",
+  "title": "Wo gehört die Nummer vom Lieferschein hin?",
+  "summary": "Im neuen Modulkatalog von OpenHealth kannst du nach einzelnen Feldnamen suchen. „Lieferscheinnummer“ ergab in unserem Test keinen Treffer. Mit „Lieferschein“ fanden wir das passende Formular für die Lieferung aus dem Dentallabor.",
+  "alt": "Das Formular Laborrücklauf in der Modulübersicht. Das erste der fünf Felder heißt „Lieferschein oder Eingangsnummer“.",
+  "video": "23 Sekunden ohne Ton · Suche im Modulkatalog bis zum Feld im Formular „Laborrücklauf“.",
+  "videoPoster": "/blog/lieferschein-im-modulkatalog.poster.jpg",
+  "body": [
+    "Fünf der 23 Module im [Katalog](/module/) passen zum Stichwort „Labor“. Dazu gehören die Hausarztpraxis und die KIM-Entwürfe. Lass den Filter auf **Alle** und ersetze „Labor“ durch „Lieferschein“. Jetzt zeigt der Katalog nur noch die **Zahntechnik**.",
+    "In der Kurzbeschreibung der Zahntechnik steht kein Wort von einem Lieferschein. Der Treffer kommt aus der Feldliste. Wähle **Details → Formulare ansehen**. Das erste Formular, „Laborauftrag“, ist schon offen. Klappe direkt darunter im [Abschnitt „Enthaltene Formulare“](/module/zahntechnik/#formulare) den **Laborrücklauf** auf.",
+    "## Warum ein Leerzeichen hilft",
+    "Die [Katalogsuche](https://github.com/whatifthisworks/openhealth-website/blob/5d4ba23db467dd6f2b944928c61406099377218b/app/module/catalog.tsx#L56-L65) prüft jedes Wort einzeln. Im Feldnamen **Lieferschein oder Eingangsnummer** kommt „Lieferscheinnummer“ als ganzes Wort nicht vor.",
+    "Gib **Lieferschein Nummer** mit einem Leerzeichen ein. Schon ist die Zahntechnik wieder da. Der zweite Teil des Suchbegriffs steckt in „Eingangsnummer“.",
+    "## Zwei Nummern für dieselbe Lieferung",
+    "In der Testpraxis kam die erste Lieferung in einer unbeschrifteten Box an. Das Labor hat die Beschriftung nachgeholt. Im zweiten Rücklauf steht links die neue Lieferscheinnummer **TEST-LS-02B**. Rechts daneben verweist **TEST-ZT-02** auf den ursprünglichen Auftrag.",
+    "[![Laborrücklauf Nr. 2 mit der Lieferscheinnummer TEST-LS-02B und dem verlinkten Laborauftrag TEST-ZT-02 vom 3. März 2026.](/blog/laborruecklauf-testfall.png)](/screens/module/dental-lab/1.png)",
+    "Die ganze Abfolge siehst du in der [Vorschau zur Zahntechnik](/module/zahntechnik/). Unten steht die erste Prüfung mit „Nacharbeit erforderlich“, oben die zweite mit „Angenommen“. Die Vorschau zeigt eine Testakte der Alpha-Version mit erfundenen Daten.",
+    "Wenn du **TEST-LS-02B** in den Katalog eingibst, bleibt die Liste leer. Der Katalog durchsucht die Modulbeschreibungen und Formulare. Die Einträge in der Patientenakte gehören nicht zum Suchumfang."
+  ]
+}
